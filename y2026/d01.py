@@ -24,6 +24,7 @@ def run(stream, test: bool = False):
         result1 = reduce(mul, common)
 
     with timing("Part 2"):
-        result2 = 0
+        rare = [a for a, b in counter.most_common()[-3:]]
+        result2 = reduce(mul, rare)
 
     return (result1, result2)
