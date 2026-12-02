@@ -7,7 +7,7 @@ https://adventofcode.com/2026/day/2
 import logging  # noqa: F401
 from collections import Counter
 
-from util import timing
+from adventofcode.util import timing
 
 
 WAYPOINTS = 'roygbv'

@@ -6,7 +6,7 @@ https://adventofcode.com/_YEAR_/day/_DAY_
 """
 import logging  # noqa: F401
 
-from util import timing
+from adventofcode.util import timing
 
 
 def parse(stream) -> str:
