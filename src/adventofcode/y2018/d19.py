@@ -6,7 +6,7 @@ https://adventofcode.com/2018/day/19
 """
 import logging  # noqa: F401
 
-from util import timing, get_divisors
+from adventofcode.util import timing, get_divisors
 
 
 class Computer:

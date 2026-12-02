@@ -8,7 +8,7 @@ import logging  # noqa: F401
 import string
 from collections import defaultdict
 
-from util import timing, is_prime
+from adventofcode.util import timing, is_prime
 
 
 def parse_program(stream) -> tuple:

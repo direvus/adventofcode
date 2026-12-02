@@ -7,7 +7,7 @@ https://adventofcode.com/2019/day/3
 import logging  # noqa: F401
 from collections import defaultdict, namedtuple
 
-from util import timing
+from adventofcode.util import timing
 
 
 VECTORS = {

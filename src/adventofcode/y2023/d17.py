@@ -2,7 +2,7 @@
 import heapq
 from collections import defaultdict, namedtuple
 
-from util import timing, Direction
+from adventofcode.util import timing, Direction
 
 
 VECTORS = {

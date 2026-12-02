@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import defaultdict
 from itertools import combinations, permutations
 
-from util import timing, get_manhattan_distance, PriorityQueue
+from adventofcode.util import timing, get_manhattan_distance, PriorityQueue
 
 
 INF = float('inf')

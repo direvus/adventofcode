@@ -7,7 +7,7 @@ https://adventofcode.com/2018/day/1
 import logging  # noqa: F401
 from itertools import cycle
 
-from util import timing
+from adventofcode.util import timing
 
 
 def parse(stream) -> tuple:

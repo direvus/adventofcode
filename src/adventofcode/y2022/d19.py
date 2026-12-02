@@ -9,7 +9,7 @@ from collections import deque
 from math import ceil, prod
 from operator import sub
 
-from util import timing
+from adventofcode.util import timing
 
 
 MATERIALS = (

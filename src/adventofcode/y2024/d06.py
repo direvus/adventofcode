@@ -6,7 +6,7 @@ https://adventofcode.com/2024/day/6
 """
 import logging  # noqa: F401
 
-from util import timing
+from adventofcode.util import timing
 
 
 FACING = ((0, -1), (1, 0), (0, 1), (-1, 0))

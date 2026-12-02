@@ -2,7 +2,7 @@
 import math
 from collections import namedtuple
 
-from util import timing
+from adventofcode.util import timing
 
 
 MIN_RATING = 1

@@ -7,7 +7,7 @@ https://adventofcode.com/2019/day/15
 import logging  # noqa: F401
 from collections import defaultdict
 
-from util import INF, PriorityQueue, get_manhattan_distance, timing
+from adventofcode.util import INF, PriorityQueue, get_manhattan_distance, timing
 from y2019.intcode import Computer
 
 

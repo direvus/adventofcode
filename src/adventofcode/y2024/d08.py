@@ -9,7 +9,7 @@ from collections import defaultdict
 from itertools import combinations
 from operator import add, sub
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Grid:

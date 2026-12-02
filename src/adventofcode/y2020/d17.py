@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import defaultdict
 from itertools import product
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Grid3:

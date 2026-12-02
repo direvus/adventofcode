@@ -9,7 +9,7 @@ from collections import defaultdict
 from functools import cache
 
 import grid
-from util import timing, INF, PriorityQueue
+from adventofcode.util import timing, INF, PriorityQueue
 
 
 class Grid(grid.SparseGrid):

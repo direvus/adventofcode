@@ -7,7 +7,7 @@ https://adventofcode.com/2024/day/22
 import logging  # noqa: F401
 from collections import deque, Counter
 
-from util import timing, jit
+from adventofcode.util import timing, jit
 
 
 def parse(stream) -> str:

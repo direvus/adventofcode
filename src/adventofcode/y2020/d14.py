@@ -7,7 +7,7 @@ https://adventofcode.com/2020/day/14
 import logging  # noqa: F401
 import re
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Computer:

@@ -7,7 +7,7 @@ https://adventofcode.com/2020/day/9
 import logging  # noqa: F401
 from itertools import combinations
 
-from util import timing
+from adventofcode.util import timing
 
 
 def parse(stream) -> tuple[int]:

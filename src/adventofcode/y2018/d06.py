@@ -7,7 +7,7 @@ https://adventofcode.com/2018/day/6
 import logging  # noqa: F401
 from collections import defaultdict
 
-from util import timing, get_manhattan_distance
+from adventofcode.util import timing, get_manhattan_distance
 
 
 def parse(stream) -> tuple:

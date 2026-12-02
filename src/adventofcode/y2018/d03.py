@@ -7,7 +7,7 @@ https://adventofcode.com/2018/day/3
 import logging  # noqa: F401
 from itertools import combinations
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Claim:

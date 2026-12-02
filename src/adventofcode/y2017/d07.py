@@ -7,7 +7,7 @@ https://adventofcode.com/2017/day/7
 import logging
 from collections import defaultdict
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Tree:

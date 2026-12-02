@@ -6,7 +6,7 @@ https://adventofcode.com/2019/day/22
 """
 import logging  # noqa: F401
 
-from util import timing
+from adventofcode.util import timing
 
 
 def compose(f: tuple, g: tuple, m: int) -> tuple:

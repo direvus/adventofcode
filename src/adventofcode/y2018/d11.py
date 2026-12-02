@@ -6,7 +6,7 @@ https://adventofcode.com/2018/day/11
 """
 import logging  # noqa: F401
 
-from util import timing, NINF
+from adventofcode.util import timing, NINF
 
 
 class Grid:

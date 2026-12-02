@@ -9,7 +9,7 @@ import re
 from collections import defaultdict, namedtuple
 from itertools import permutations
 
-from util import timing, PriorityQueue
+from adventofcode.util import timing, PriorityQueue
 
 
 INF = float('inf')

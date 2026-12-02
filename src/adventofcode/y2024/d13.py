@@ -8,7 +8,7 @@ import logging  # noqa: F401
 import re
 
 from matrix import solve_gaussian
-from util import timing
+from adventofcode.util import timing
 
 
 BUTTON_PATTERN = re.compile(r'Button \w: X\+(\d+), Y\+(\d+)')

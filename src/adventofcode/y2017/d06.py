@@ -4,7 +4,7 @@ Day 6: Memory Reallocation
 
 https://adventofcode.com/2017/day/6
 """
-from util import timing
+from adventofcode.util import timing
 
 
 def parse(stream) -> tuple[int]:

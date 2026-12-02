@@ -7,7 +7,7 @@ https://adventofcode.com/2020/day/18
 import logging  # noqa: F401
 from operator import add, mul
 
-from util import timing
+from adventofcode.util import timing
 
 
 OPERATORS = {'+': add, '*': mul}

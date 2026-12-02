@@ -9,7 +9,7 @@ from collections import namedtuple
 from itertools import combinations
 from math import prod
 
-from util import NINF, PriorityQueue, get_manhattan_distance, timing
+from adventofcode.util import NINF, PriorityQueue, get_manhattan_distance, timing
 
 
 P = namedtuple('P', ('x', 'y', 'z'))

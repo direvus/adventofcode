@@ -10,7 +10,7 @@ from operator import add, sub
 
 from PIL import Image, ImageDraw, ImageFont
 
-from util import INF
+from adventofcode.util import INF
 
 
 def ease_cubic_out(time: float) -> float:

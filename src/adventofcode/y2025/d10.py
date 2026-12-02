@@ -9,7 +9,7 @@ from collections import defaultdict
 from itertools import product
 
 import matrix
-from util import timing, is_integer, INF, PriorityQueue
+from adventofcode.util import timing, is_integer, INF, PriorityQueue
 
 
 def toggle(lights, button):

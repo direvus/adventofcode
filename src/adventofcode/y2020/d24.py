@@ -6,7 +6,7 @@ https://adventofcode.com/2020/day/24
 """
 import logging  # noqa: F401
 
-from util import timing
+from adventofcode.util import timing
 
 
 # This hex grid uses a pointy-top orientation, with a 2D coordinate system

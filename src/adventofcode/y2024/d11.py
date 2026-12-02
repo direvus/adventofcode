@@ -7,7 +7,7 @@ https://adventofcode.com/2024/day/11
 import logging  # noqa: F401
 from functools import cache
 
-from util import timing
+from adventofcode.util import timing
 
 
 def parse(stream) -> str:

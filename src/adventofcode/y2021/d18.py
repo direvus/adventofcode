@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from itertools import permutations
 from math import ceil, floor
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Number:

@@ -7,7 +7,7 @@ https://adventofcode.com/2018/day/24
 import logging  # noqa: F401
 from copy import deepcopy
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Group:

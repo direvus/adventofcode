@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-from util import Direction
+from adventofcode.util import Direction
 
 
 # These exit directions are set up so that for corner nodes, the first exit is

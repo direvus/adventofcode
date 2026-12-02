@@ -7,7 +7,7 @@ https://adventofcode.com/2020/day/2
 import logging  # noqa: F401
 from collections import namedtuple, Counter
 
-from util import timing
+from adventofcode.util import timing
 
 
 Entry = namedtuple('Entry', ('min', 'max', 'letter', 'password'))

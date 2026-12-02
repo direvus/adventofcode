@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import deque
 from functools import cache
 
-from util import timing, INF
+from adventofcode.util import timing, INF
 
 
 def parse(stream) -> list:

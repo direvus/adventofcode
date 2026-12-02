@@ -6,7 +6,7 @@ https://adventofcode.com/2017/day/15
 """
 import logging  # noqa: F401
 
-from util import timing, jit
+from adventofcode.util import timing, jit
 
 
 DIVISOR = 2147483647

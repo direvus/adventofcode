@@ -7,7 +7,7 @@ https://adventofcode.com/2021/day/21
 import logging  # noqa: F401
 from collections import deque
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Die:

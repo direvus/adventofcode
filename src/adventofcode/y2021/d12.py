@@ -7,7 +7,7 @@ https://adventofcode.com/2021/day/12
 import logging  # noqa: F401
 from collections import defaultdict, deque, Counter
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Graph:

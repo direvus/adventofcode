@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import defaultdict
 from io import StringIO
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Graph:

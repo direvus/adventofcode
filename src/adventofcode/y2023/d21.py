@@ -3,7 +3,7 @@ from array import array
 from functools import cache
 from itertools import chain
 
-from util import timing, Point
+from adventofcode.util import timing, Point
 
 
 class Grid:

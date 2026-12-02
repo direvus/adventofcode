@@ -6,7 +6,7 @@ https://adventofcode.com/2022/day/17
 """
 import logging  # noqa: F401
 
-from util import timing
+from adventofcode.util import timing
 
 
 VERTICAL_GAP = 3    # New rocks begin this far above the top of the tower ...

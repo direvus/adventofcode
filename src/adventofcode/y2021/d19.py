@@ -7,7 +7,7 @@ https://adventofcode.com/2021/day/19
 import logging  # noqa: F401
 from itertools import combinations
 
-from util import get_manhattan_distance, timing
+from adventofcode.util import get_manhattan_distance, timing
 
 
 # All the possible orientations, with functions to transform coordinates from

@@ -7,7 +7,7 @@ https://adventofcode.com/2025/day/2
 import logging  # noqa: F401
 import re
 
-from util import timing
+from adventofcode.util import timing
 
 
 PATTERN = re.compile(r'^(\d+)\1+$')

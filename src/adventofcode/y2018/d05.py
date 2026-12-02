@@ -7,7 +7,7 @@ https://adventofcode.com/2018/day/5
 import logging  # noqa: F401
 import string
 
-from util import timing, INF
+from adventofcode.util import timing, INF
 
 
 def parse(stream) -> str:

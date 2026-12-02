@@ -8,7 +8,7 @@ import logging  # noqa: F401
 import re
 from collections import defaultdict
 
-from util import timing
+from adventofcode.util import timing
 
 
 PARSER = re.compile(r'^(\w+ \w+) bags contain (.+)\.$')

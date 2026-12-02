@@ -11,7 +11,7 @@ from collections import defaultdict
 from io import StringIO
 from queue import Queue, Empty
 
-from util import timing
+from adventofcode.util import timing
 
 
 def parse_program(stream) -> tuple:

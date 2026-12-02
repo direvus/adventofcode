@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import deque
 from operator import and_, or_, xor
 
-from util import timing
+from adventofcode.util import timing
 
 
 def parse(stream) -> str:

@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import defaultdict, deque
 
 import grid
-from util import timing, INF, PriorityQueue
+from adventofcode.util import timing, INF, PriorityQueue
 
 
 class Grid(grid.Grid):

@@ -8,7 +8,7 @@ import logging  # noqa: F401
 import json
 from functools import cmp_to_key
 
-from util import timing
+from adventofcode.util import timing
 
 
 def compare(a, b) -> int:

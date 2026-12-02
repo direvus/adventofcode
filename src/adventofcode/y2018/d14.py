@@ -6,7 +6,7 @@ https://adventofcode.com/2018/day/14
 """
 import logging  # noqa: F401
 
-from util import timing, get_digits
+from adventofcode.util import timing, get_digits
 
 
 class Node:

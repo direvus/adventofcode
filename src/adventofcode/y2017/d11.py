@@ -7,7 +7,7 @@ https://adventofcode.com/2017/day/11
 import logging  # noqa: F401
 from collections import namedtuple
 
-from util import timing
+from adventofcode.util import timing
 
 
 # This hex grid uses a 2D coordinate system where the first axis is in the SE

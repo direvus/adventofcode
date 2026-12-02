@@ -8,7 +8,7 @@ import logging  # noqa: F401
 import re
 from collections import defaultdict, deque
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Tree:

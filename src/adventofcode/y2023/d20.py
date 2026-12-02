@@ -3,7 +3,7 @@ import heapq
 import math
 from collections import defaultdict, namedtuple
 
-from util import timing
+from adventofcode.util import timing
 
 
 Pulse = namedtuple('pulse', ['depth', 'high', 'source', 'dest'])
