@@ -1,6 +1,6 @@
 import unittest
 
-import linkedlist
+from adventofcode import linkedlist
 
 
 class TestLinkedList(unittest.TestCase):

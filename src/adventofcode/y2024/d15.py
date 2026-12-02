@@ -10,8 +10,7 @@ from collections import deque
 from PIL import Image
 
 from adventofcode.util import timing
-import grid
-import visualise
+from adventofcode import grid, visualise
 
 
 BACKGROUND_COLOUR = '#1a1a1a'

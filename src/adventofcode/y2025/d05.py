@@ -7,7 +7,7 @@ https://adventofcode.com/2025/day/5
 import logging  # noqa: F401
 
 from adventofcode.util import timing
-from spans import SpanSet
+from adventofcode.spans import SpanSet
 
 
 def parse(stream) -> str:

@@ -1,6 +1,6 @@
 import unittest
 
-import util
+from adventofcode import util
 
 
 class TestUtils(unittest.TestCase):

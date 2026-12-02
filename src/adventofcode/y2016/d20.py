@@ -1,6 +1,6 @@
 import logging
 
-from spans import SpanSet
+from adventofcode.spans import SpanSet
 
 
 def parse(stream) -> SpanSet:

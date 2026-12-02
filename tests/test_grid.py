@@ -1,6 +1,6 @@
 import unittest
 
-import grid
+from adventofcode import grid
 
 
 class TestGrid(unittest.TestCase):

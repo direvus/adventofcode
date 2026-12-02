@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import deque
 from functools import cache
 
-import grid
+from adventofcode import grid
 from adventofcode.util import timing, INF
 
 

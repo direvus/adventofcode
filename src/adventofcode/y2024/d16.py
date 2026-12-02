@@ -7,7 +7,7 @@ https://adventofcode.com/2024/day/16
 import logging  # noqa: F401
 from collections import defaultdict, deque
 
-import grid
+from adventofcode import grid
 from adventofcode.util import timing, INF, PriorityQueue
 
 

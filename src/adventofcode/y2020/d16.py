@@ -7,7 +7,7 @@ https://adventofcode.com/2020/day/16
 import logging  # noqa: F401
 from math import prod
 
-from spans import SpanSet
+from adventofcode.spans import SpanSet
 from adventofcode.util import timing
 
 

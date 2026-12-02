@@ -7,7 +7,7 @@ https://adventofcode.com/2024/day/17
 import logging  # noqa: F401
 from collections import deque
 
-import assembly
+from adventofcode import assembly
 from adventofcode.util import timing, jit
 
 

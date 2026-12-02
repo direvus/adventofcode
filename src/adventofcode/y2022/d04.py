@@ -7,7 +7,7 @@ https://adventofcode.com/2022/day/4
 import logging  # noqa: F401
 
 from adventofcode.util import timing
-from spans import span_contains, span_overlaps
+from adventofcode.spans import span_contains, span_overlaps
 
 
 def parse(stream) -> list:

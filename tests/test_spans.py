@@ -1,6 +1,6 @@
 import unittest
 
-import spans
+from adventofcode import spans
 
 
 class TestSpans(unittest.TestCase):

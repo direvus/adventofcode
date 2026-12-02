@@ -1,6 +1,6 @@
 import unittest
 
-import assembly
+from adventofcode import assembly
 
 
 class TestAssembly(unittest.TestCase):
