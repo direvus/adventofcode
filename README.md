@@ -11,10 +11,10 @@ If you don't want those puzzles spoiled for you, don't look at the code!
 
 ## Dependencies
 
-It runs on Python 3.10+.
+It runs on Python 3.10 - 3.13.
 
 The puzzle-solving code is almost all purely Python Standard Library stuff. The only
-required external dependency is `numpy`.
+required external dependencies are `numpy`/`scipy`.
 
 ### Required dependencies
 
