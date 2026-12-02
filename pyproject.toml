@@ -25,4 +25,5 @@ all = [
     "adventofcode[terminal,visualisation,optimisation]"
 ]
 test = [
+    "flake8"
 ]
