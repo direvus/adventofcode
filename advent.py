@@ -55,12 +55,14 @@ def add_unit_test(year: int, day: int) -> str:
         if not exists:
             # Starting a new test file for the year
             fp.write(
+                    "import unittest\n\n"
                     "from tests.common import get_day_result\n\n\n"
-                    f"YEAR = {year}\n")
+                    f"class TestSolutions{year}(unittest.TestCase):\n"
+                    f"    year = {year}")
         fp.write(
-                "\n\n"
-                f"def test_y{year}d{day:02d}():\n"
-                f"    assert get_day_result(YEAR, {day}) == (0, 0)\n"
+                "\n"
+                f"    def test_y{year}d{day:02d}():\n"
+                f"        assert get_day_result(self.year, {day}) == (0, 0)\n"
                 )
     return filename
 
