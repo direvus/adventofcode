@@ -13,12 +13,12 @@ from rich.console import Console
 from rich.logging import RichHandler
 from rich.table import Table
 
-from util import timing
+from adventofcode.util import timing
 
 
 PROMPT_SEPARATOR = ' [blue]|[/] '
 PROMPT_SUFFIX = ' [yellow]>[/] '
-TEMPLATE_FILENAME = 'skeleton.py'
+TEMPLATE_FILENAME = 'template/skeleton.py'
 MODULES = {}
 
 
@@ -31,9 +31,9 @@ def make_input_url(year: int, day: int) -> str:
 
 
 def create_dirs(year: int, day: int):
-    yeardir = f'y{year}'
-    os.makedirs(os.path.join(yeardir, 'inputs'), exist_ok=True)
-    os.makedirs(os.path.join(yeardir, 'examples'), exist_ok=True)
+    yeardir = os.path.join('src', 'adventofcode', f'y{year}')
+    os.makedirs(os.path.join('inputs', yeardir), exist_ok=True)
+    os.makedirs(os.path.join('examples', yeardir), exist_ok=True)
 
 
 def create_program_file(filename: str, year: int, day: int):
@@ -82,7 +82,7 @@ def load_module(year, day):
         importlib.reload(mod)
         return mod
 
-    modpath = f'y{year}.d{day:02d}'
+    modpath = f'adventofcode.y{year}.d{day:02d}'
     mod = importlib.import_module(modpath, 'adventofcode')
     MODULES[cachekey] = mod
     return mod
@@ -134,9 +134,9 @@ def run_day(
     if input_file:
         inpath = args.input_file
     elif test:
-        inpath = os.path.join(yeardir, 'examples', dd)
+        inpath = os.path.join('examples', yeardir, dd)
     else:
-        inpath = os.path.join(yeardir, 'inputs', dd)
+        inpath = os.path.join('inputs', yeardir, dd)
 
     console = Console()
     console.print()
@@ -338,7 +338,7 @@ def run_interactive(
 
         elif choice == 'L':
             # Download puzzle input
-            filename = os.path.join(f'y{year}', 'inputs', f'{day:02d}')
+            filename = os.path.join('inputs', f'y{year}', f'{day:02d}')
             if os.path.exists(filename):
                 console.print(
                         f'\n:x: Input file {filename} already exists, '
@@ -361,7 +361,7 @@ def run_interactive(
 
         elif choice == 'E':
             # Paste in example input
-            filename = os.path.join(f'y{year}', 'examples', f'{day:02d}')
+            filename = os.path.join('examples', f'y{year}', f'{day:02d}')
             if os.path.exists(filename):
                 console.print(
                         f'\n:thinking_face: Example file {filename} '
