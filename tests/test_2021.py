@@ -58,7 +58,7 @@ class TestSolutions2021(unittest.TestCase):
         assert get_day_result(self.year, 15) == (40, 315)
 
     def test_y2021d16(self):
-        from y2021.d16 import Message
+        from adventofcode.y2021.d16 import Message
 
         m = Message('38006F45291200')
         p = m.decode_packet()
@@ -111,7 +111,7 @@ class TestSolutions2021(unittest.TestCase):
         assert get_day_result(self.year, 21) == (739785, 7907)
 
     def test_y2021d22(self):
-        from y2021.d22 import (
+        from adventofcode.y2021.d22 import (
                 disjoint, contains, divide,
                 get_total_volume, get_volume, Grid)
         grid = Grid()

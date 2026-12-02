@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import defaultdict
 from itertools import product
 
-import matrix
+from adventofcode import matrix
 from adventofcode.util import timing, is_integer, INF, PriorityQueue
 
 

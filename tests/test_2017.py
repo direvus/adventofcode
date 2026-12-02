@@ -13,7 +13,7 @@ class TestSolutions2017(unittest.TestCase):
         assert get_day_result(self.year, 2) == (18, 9)
 
     def test_y2017d03(self):
-        from y2017.d03 import find_distance
+        from adventofcode.y2017.d03 import find_distance
         assert find_distance(1) == 0
         assert find_distance(12) == 3
         assert find_distance(23) == 2
@@ -37,7 +37,7 @@ class TestSolutions2017(unittest.TestCase):
         assert get_day_result(self.year, 8) == (1, 10)
 
     def test_y2017d09(self):
-        from y2017.d09 import get_total_score, get_garbage_count
+        from adventofcode.y2017.d09 import get_total_score, get_garbage_count
         assert get_total_score('{}') == 1
         assert get_total_score('{{{}}}') == 6
         assert get_total_score('{{},{}}') == 5
@@ -58,7 +58,7 @@ class TestSolutions2017(unittest.TestCase):
         assert get_day_result(self.year, 9) == (3, 13)
 
     def test_y2017d10(self):
-        from y2017.d10 import get_hash
+        from adventofcode.y2017.d10 import get_hash
         assert get_hash('') == 'a2582a3a0e66e6e86e3812dcb672a272'
         assert get_hash('AoC 2017') == '33efeb34ea91902bb2f59c9920caa6cd'
         assert get_hash('1,2,3') == '3efbe78a8d82f29979031a4aa0b16a9d'
@@ -67,7 +67,7 @@ class TestSolutions2017(unittest.TestCase):
         assert get_day_result(self.year, 10) == (12, '4a19451b02fb05416d73aea0ec8c00c0')
 
     def test_y2017d11(self):
-        from y2017.d11 import get_path_distance
+        from adventofcode.y2017.d11 import get_path_distance
         assert get_path_distance('ne,ne,ne'.split(',')) == 3
         assert get_path_distance('ne,ne,sw,sw'.split(',')) == 0
         assert get_path_distance('ne,ne,s,s'.split(',')) == 2
@@ -84,7 +84,7 @@ class TestSolutions2017(unittest.TestCase):
         assert get_day_result(self.year, 14) == (8108, 1242)
 
     def test_y2017d15(self):
-        from y2017.d15 import get_generators, match16
+        from adventofcode.y2017.d15 import get_generators, match16
         a, b = get_generators(65, 8921)
         assert a.next() == 1092455
         assert b.next() == 430625591

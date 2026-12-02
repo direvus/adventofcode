@@ -87,7 +87,7 @@ class TestSolutions2022(unittest.TestCase):
         assert get_day_result(self.year, 24) == (18, 54)
 
     def test_y2022d25(self):
-        from y2022.d25 import encode_snafu
+        from adventofcode.y2022.d25 import encode_snafu
         assert encode_snafu(1) == '1'
         assert encode_snafu(2) == '2'
         assert encode_snafu(3) == '1='

@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import defaultdict
 
 from adventofcode.util import INF, PriorityQueue, get_manhattan_distance, timing
-from y2019.intcode import Computer
+from adventofcode.y2019.intcode import Computer
 
 
 try:

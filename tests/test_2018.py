@@ -50,7 +50,7 @@ class TestSolutions2018(unittest.TestCase):
         assert r2 == 3
 
     def test_y2018d11(self):
-        from y2018.d11 import Grid
+        from adventofcode.y2018.d11 import Grid
         assert Grid(8).get_power_level((3, 5)) == 4
         assert Grid(57).get_power_level((122, 79)) == -5
         assert Grid(39).get_power_level((217, 196)) == 0
@@ -65,7 +65,7 @@ class TestSolutions2018(unittest.TestCase):
         assert get_day_result(self.year, 13) == ((7, 3), (6, 4))
 
     def test_y2018d14(self):
-        from y2018.d14 import Board
+        from adventofcode.y2018.d14 import Board
         board = Board((3, 7), (0, 1))
         board.get_scores(5, 10) == (0, 1, 2, 4, 5, 1, 5, 8, 9, 1)
         board.get_scores(18, 10) == (9, 2, 5, 1, 0, 7, 1, 0, 8, 5)
@@ -78,7 +78,7 @@ class TestSolutions2018(unittest.TestCase):
         assert get_day_result(self.year, 14) == ('5158916779', 18)
 
     def test_y2018d15(self):
-        from y2018.d15 import Game
+        from adventofcode.y2018.d15 import Game
         g = Game(
                 "#########\n"
                 "#G..G..G#\n"
@@ -170,13 +170,13 @@ class TestSolutions2018(unittest.TestCase):
         assert get_day_result(self.year, 15) == (27730, 4988)
 
     def test_y2018d16(self):
-        from y2018.d16 import find_matching_instructions
+        from adventofcode.y2018.d16 import find_matching_instructions
         assert find_matching_instructions(
                 (3, 2, 1, 1), (2, 1, 2), (3, 2, 2, 1)) == {'mulr', 'addi', 'seti'}
         assert get_day_result(self.year, 16) == (1, 0)
 
     def test_y2018d17(self):
-        from y2018.d17 import Grid
+        from adventofcode.y2018.d17 import Grid
         s = StringIO("""x=494, y=3..9
             x=503, y=3..9
             y=9, x=494..503
@@ -199,7 +199,7 @@ class TestSolutions2018(unittest.TestCase):
         assert get_day_result(self.year, 19) == (6, 6)
 
     def test_y2018d20(self):
-        from y2018.d20 import Exp, Graph
+        from adventofcode.y2018.d20 import Exp, Graph
         g = Graph()
         g.parse('^WNE$')
         assert g.find_furthest_path() == 3
@@ -233,7 +233,7 @@ class TestSolutions2018(unittest.TestCase):
         assert get_day_result(self.year, 21) == (0, 0)
 
     def test_y2018d22(self):
-        from y2018.d22 import Grid
+        from adventofcode.y2018.d22 import Grid
         g = Grid(510, (10, 10))
         assert g.get_index((0, 0)) == 0
         assert g.get_level((0, 0)) == 510
@@ -260,7 +260,7 @@ class TestSolutions2018(unittest.TestCase):
         assert get_day_result(self.year, 22) == (114, 45)
 
     def test_y2018d23(self):
-        from y2018.d23 import parse
+        from adventofcode.y2018.d23 import parse
         swarm = parse(
                 """
                 pos=<10,12,12>, r=2
@@ -277,7 +277,7 @@ class TestSolutions2018(unittest.TestCase):
         assert get_day_result(self.year, 24) == (5216, 51)
 
     def test_y2018d25(self):
-        from y2018.d25 import parse, count_constellations
+        from adventofcode.y2018.d25 import parse, count_constellations
 
         points = parse("""
                  0,0,0,0
