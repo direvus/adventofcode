@@ -25,5 +25,8 @@ all = [
     "adventofcode[terminal,visualisation,optimisation]"
 ]
 test = [
-    "flake8"
+    "flake8",
+    "rich",
+    "pillow",
+    "numba",
 ]
