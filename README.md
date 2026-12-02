@@ -35,8 +35,8 @@ There are also some optional dependencies to enable extra features:
 2. Change into the top-level repo directory
 3. Execute `python3 -m venv .venv` to create a Python virtual environment
 4. Execute `source .venv/bin/activate` to activate the virtual environment
-5. Execute `pip install -r requirements.txt` to install all required and
-   optional Python package dependencies
+5. Execute `pip install -e .` to install all required dependencies, or `pip
+   install -e . ".[all]"` to include all optional dependencies as well.
 
 ## Usage
 
