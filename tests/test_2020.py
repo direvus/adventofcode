@@ -19,7 +19,7 @@ class TestSolutions2020(unittest.TestCase):
         assert get_day_result(self.year, 4) == (2, 2)
 
     def test_y2020d05(self):
-        from y2020.d05 import get_seat
+        from adventofcode.y2020.d05 import get_seat
 
         assert get_seat('FBFBBFFRLR') == (44, 5)
         assert get_day_result(self.year, 5) == (820, None)
@@ -61,7 +61,7 @@ class TestSolutions2020(unittest.TestCase):
         assert get_day_result(self.year, 17) == (112, 848)
 
     def test_y2020d18(self):
-        from y2020.d18 import tokenise, ArithmeticParser, ArithmeticParser2
+        from adventofcode.y2020.d18 import tokenise, ArithmeticParser, ArithmeticParser2
 
         parser = ArithmeticParser(tokenise('2 * 3 + (4 * 5)'))
         assert parser.parse().evaluate() == 26
@@ -103,7 +103,7 @@ class TestSolutions2020(unittest.TestCase):
         assert get_day_result(self.year, 19) == (3, 12)
 
     def test_y2020d20(self):
-        from y2020.d20 import Tile
+        from adventofcode.y2020.d20 import Tile
 
         tile = Tile('', '.#.\n..#\n###', 3)
         assert tile.get_edge(0, 0) == (0, 1, 0)

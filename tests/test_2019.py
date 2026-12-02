@@ -7,7 +7,7 @@ class TestSolutions2019(unittest.TestCase):
     year = 2019
 
     def test_y2019d01(self):
-        from y2019.d01 import get_total_fuel_nested
+        from adventofcode.y2019.d01 import get_total_fuel_nested
         assert get_total_fuel_nested([14]) == 2
         assert get_total_fuel_nested([1969]) == 966
         assert get_total_fuel_nested([100756]) == 50346
@@ -20,7 +20,7 @@ class TestSolutions2019(unittest.TestCase):
         assert get_day_result(self.year, 3) == (6, 30)
 
     def test_y2019d04(self):
-        from y2019.d04 import is_valid, is_valid2
+        from adventofcode.y2019.d04 import is_valid, is_valid2
         assert is_valid('111111') is True
         assert is_valid('122345') is True
         assert is_valid('223450') is False
@@ -30,7 +30,7 @@ class TestSolutions2019(unittest.TestCase):
         assert get_day_result(self.year, 4) == (1385, 981)
 
     def test_y2019d05(self):
-        from y2019.d05 import parse
+        from adventofcode.y2019.d05 import parse
         comp = parse("3,9,8,9,10,9,4,9,99,-1,8")
         assert comp.run([8]) == (1,)
 
@@ -66,7 +66,7 @@ class TestSolutions2019(unittest.TestCase):
         assert get_day_result(self.year, 6) == (42, 4)
 
     def test_y2019d07(self):
-        from y2019.d07 import parse
+        from adventofcode.y2019.d07 import parse
         chain = parse(
                 "3,23,3,24,1002,24,10,24,1002,23,-1,23,"
                 "101,5,23,23,1,24,23,23,4,23,99,0,0")
@@ -87,7 +87,7 @@ class TestSolutions2019(unittest.TestCase):
         assert get_day_result(self.year, 8) == (1, ' *\n* ')
 
     def test_y2019d09(self):
-        from y2019.intcode import Computer
+        from adventofcode.y2019.intcode import Computer
         prog = "109,1,204,-1,1001,100,1,100,1008,100,16,101,1006,101,0,99"
         comp = Computer(prog)
         assert comp.run() == comp.program
@@ -113,7 +113,7 @@ class TestSolutions2019(unittest.TestCase):
         assert get_day_result(self.year, 13) == (0, 0)
 
     def test_y2019d14(self):
-        from y2019.d14 import Graph
+        from adventofcode.y2019.d14 import Graph
 
         g = Graph("""
                 9 ORE => 2 A
@@ -185,7 +185,7 @@ class TestSolutions2019(unittest.TestCase):
         assert get_day_result(self.year, 15) == (0, 0)
 
     def test_y2019d16(self):
-        from y2019.d16 import get_element, get_slices, do_phase
+        from adventofcode.y2019.d16 import get_element, get_slices, do_phase
         import numpy as np
         inputs = np.array([1, 2, 3, 4, 5, 6, 7, 8], dtype=np.uint8)
         assert get_slices(8, 1) == ([(1, 3)], [(5, 7)])
@@ -212,7 +212,7 @@ class TestSolutions2019(unittest.TestCase):
         assert get_day_result(self.year, 17) == (0, 0)
 
     def test_y2019d18(self):
-        from y2019.d18 import Grid, MultiGrid
+        from adventofcode.y2019.d18 import Grid, MultiGrid
         grid = Grid("""
                 #################
                 #i.G..c...e..H.p#
@@ -256,7 +256,7 @@ class TestSolutions2019(unittest.TestCase):
         assert get_day_result(self.year, 19) == (0, 0)
 
     def test_y2019d20(self):
-        from y2019.d20 import Grid, LevelGrid
+        from adventofcode.y2019.d20 import Grid, LevelGrid
 
         grid = Grid(
                 '             Z L X W       C                 \n'
@@ -312,7 +312,7 @@ class TestSolutions2019(unittest.TestCase):
         assert get_day_result(self.year, 23) == (0, 0)
 
     def test_y2019d24(self):
-        from y2019.d24 import Grid, NestedGrid
+        from adventofcode.y2019.d24 import Grid, NestedGrid
         source = """
                 ....#
                 #..#.

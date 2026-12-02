@@ -7,7 +7,7 @@ https://adventofcode.com/2019/day/25
 import logging  # noqa: F401
 
 from adventofcode.util import timing
-from y2019.intcode import Computer
+from adventofcode.y2019.intcode import Computer
 
 
 class Game:

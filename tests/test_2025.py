@@ -32,7 +32,7 @@ class TestSolutions2025(unittest.TestCase):
         assert get_day_result(self.year, 8) == (40, 25272)
 
     def test_y2025d09(self):
-        from y2025.d09 import Grid
+        from adventofcode.y2025.d09 import Grid
         s = StringIO("""
                 7,1
                 11,1
@@ -192,7 +192,7 @@ class TestSolutions2025(unittest.TestCase):
         # Have to carve out an exception here, because the third region from the
         # example input is actually not solvable in any reasonable amount of time.
         # So run the main processing function against the first two regions only.
-        from y2025.d12 import check_fit
+        from adventofcode.y2025.d12 import check_fit
         shapes = (
                 ((1, 1, 1), (1, 1, 0), (1, 1, 0)),
                 ((1, 1, 1), (1, 1, 0), (0, 1, 1)),

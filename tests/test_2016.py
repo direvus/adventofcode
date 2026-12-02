@@ -43,7 +43,7 @@ class TestSolutions2016(unittest.TestCase):
         assert get_day_result(self.year, 12) == (42, 42)
 
     def test_y2016d13(self):
-        from y2016.d13 import is_space
+        from adventofcode.y2016.d13 import is_space
         assert is_space(0, 0, 10) is True
         assert is_space(0, 1, 10) is True
         assert is_space(1, 0, 10) is False
@@ -68,7 +68,7 @@ class TestSolutions2016(unittest.TestCase):
         assert get_day_result(self.year, 18) == (38, 1935478)
 
     def test_y2016d19(self):
-        from y2016.d19 import get_winner_p2
+        from adventofcode.y2016.d19 import get_winner_p2
         assert get_winner_p2(2) == 1
         assert get_winner_p2(3) == 3
         assert get_winner_p2(4) == 1
@@ -86,7 +86,7 @@ class TestSolutions2016(unittest.TestCase):
         assert get_day_result(self.year, 20) == (3, 5)
 
     def test_y2016d21(self):
-        from y2016.d21 import (
+        from adventofcode.y2016.d21 import (
                 swap_position, swap_letter, rotate_count,
                 rotate_index, reverse_span, move_index,
                 )

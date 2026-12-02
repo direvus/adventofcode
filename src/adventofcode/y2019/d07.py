@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from itertools import permutations
 
 from adventofcode.util import NINF, timing
-from y2019.intcode import Computer
+from adventofcode.y2019.intcode import Computer
 
 
 class Chain:

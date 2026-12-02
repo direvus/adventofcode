@@ -10,7 +10,7 @@ from collections import defaultdict
 from threading import Thread
 
 from adventofcode.util import timing
-from y2019.intcode import Computer
+from adventofcode.y2019.intcode import Computer
 
 
 class Nic(Computer):
