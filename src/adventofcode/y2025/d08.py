@@ -9,7 +9,7 @@ from itertools import combinations
 from functools import reduce
 from operator import mul
 
-from util import get_euclidean_distance, timing
+from adventofcode.util import get_euclidean_distance, timing
 
 
 def parse(stream) -> str:

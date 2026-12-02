@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 from collections import defaultdict, namedtuple
 
-from util import timing, minmax
+from adventofcode.util import timing, minmax
 
 
 Point = namedtuple('point', ['x', 'y'])

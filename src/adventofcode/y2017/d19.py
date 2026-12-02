@@ -8,7 +8,7 @@ import logging  # noqa: F401
 import string
 from collections import defaultdict
 
-from util import timing
+from adventofcode.util import timing
 
 
 VECTORS = {

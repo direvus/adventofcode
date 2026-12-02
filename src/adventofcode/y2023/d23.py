@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 from collections import namedtuple
 
-from util import timing, Point
+from adventofcode.util import timing, Point
 
 
 Segment = namedtuple('segment', ['start', 'end', 'length', 'choices'])

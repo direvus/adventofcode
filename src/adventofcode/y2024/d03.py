@@ -7,7 +7,7 @@ https://adventofcode.com/2024/day/3
 import logging  # noqa: F401
 import re
 
-from util import timing
+from adventofcode.util import timing
 
 
 PATTERN = re.compile(r'mul\((\d{1,3}),(\d{1,3})\)')

@@ -9,7 +9,7 @@ from collections import Counter
 from copy import deepcopy
 from io import StringIO
 
-from util import timing
+from adventofcode.util import timing
 
 
 DIRECTIONS = ('^', '>', 'v', '<')

@@ -7,7 +7,7 @@ https://adventofcode.com/2018/day/4
 import logging  # noqa: F401
 from collections import defaultdict
 
-from util import timing, NINF
+from adventofcode.util import timing, NINF
 
 
 class Sleep:

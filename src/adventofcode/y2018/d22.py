@@ -7,7 +7,7 @@ https://adventofcode.com/2018/day/22
 import logging  # noqa: F401
 from collections import defaultdict
 
-from util import get_manhattan_distance, timing, INF, PriorityQueue
+from adventofcode.util import get_manhattan_distance, timing, INF, PriorityQueue
 
 
 TYPES = '.=|'

@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import deque
 
 from grid import Grid
-from util import timing
+from adventofcode.util import timing
 
 
 def get_region(grid, position):

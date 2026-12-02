@@ -10,7 +10,7 @@ import re
 from collections import namedtuple
 from itertools import combinations
 
-from util import timing, get_manhattan_distance, INF
+from adventofcode.util import timing, get_manhattan_distance, INF
 
 
 Ray = namedtuple('Light', ['px', 'py', 'vx', 'vy'])

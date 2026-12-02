@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import Counter
 from itertools import combinations
 
-from util import timing
+from adventofcode.util import timing
 
 
 def parse(stream) -> tuple:

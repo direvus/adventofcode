@@ -11,7 +11,7 @@ from math import prod
 from operator import add, mod
 
 import visualise
-from util import timing
+from adventofcode.util import timing
 
 
 def position_to_image_coords(position):

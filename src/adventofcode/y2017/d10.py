@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from functools import reduce
 from operator import xor
 
-from util import timing
+from adventofcode.util import timing
 
 
 MAGIC_SUFFIX = (17, 31, 73, 47, 23)

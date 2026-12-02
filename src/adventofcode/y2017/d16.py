@@ -7,7 +7,7 @@ https://adventofcode.com/2017/day/16
 import logging  # noqa: F401
 import string
 
-from util import timing
+from adventofcode.util import timing
 
 
 def spin(values: list, count: int) -> list:

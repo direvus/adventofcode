@@ -9,7 +9,7 @@ from collections import deque
 
 from PIL import Image
 
-from util import timing
+from adventofcode.util import timing
 import grid
 import visualise
 

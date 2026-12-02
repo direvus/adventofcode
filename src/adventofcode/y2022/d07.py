@@ -7,7 +7,7 @@ https://adventofcode.com/2022/day/7
 import logging  # noqa: F401
 from collections import defaultdict
 
-from util import timing, INF
+from adventofcode.util import timing, INF
 
 
 TOTAL_SIZE = 70000000

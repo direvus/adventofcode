@@ -9,7 +9,7 @@ from itertools import combinations
 from operator import add
 
 import grid
-from util import timing
+from adventofcode.util import timing
 
 
 def get_area(a, b):

@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import deque
 
 import assembly
-from util import timing, jit
+from adventofcode.util import timing, jit
 
 
 class Computer(assembly.Computer):

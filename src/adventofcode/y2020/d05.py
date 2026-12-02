@@ -6,7 +6,7 @@ https://adventofcode.com/2020/day/5
 """
 import logging  # noqa: F401
 
-from util import timing
+from adventofcode.util import timing
 
 
 def get_seat(passid: str) -> tuple:

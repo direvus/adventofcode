@@ -1,7 +1,7 @@
 from collections import defaultdict
 from functools import cache
 
-from util import PriorityQueue
+from adventofcode.util import PriorityQueue
 
 
 try:

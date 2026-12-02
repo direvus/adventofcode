@@ -8,7 +8,7 @@ import logging  # noqa: F401
 import re
 
 from spans import SpanSet
-from util import get_manhattan_distance, timing
+from adventofcode.util import get_manhattan_distance, timing
 
 
 def disjoint(a: tuple, b: tuple):

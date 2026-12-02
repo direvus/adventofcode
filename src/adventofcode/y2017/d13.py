@@ -6,7 +6,7 @@ https://adventofcode.com/2017/day/13
 """
 import logging  # noqa: F401
 
-from util import timing
+from adventofcode.util import timing
 
 
 def get_scanner_position(depth: int, rng: int | None, time: int) -> int | None:

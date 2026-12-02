@@ -9,7 +9,7 @@ from collections import Counter
 from functools import reduce
 from operator import mul
 
-from util import timing
+from adventofcode.util import timing
 
 
 def parse(stream) -> list[int]:

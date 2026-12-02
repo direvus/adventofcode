@@ -9,7 +9,7 @@ from collections import namedtuple
 from itertools import combinations
 from operator import add
 
-from util import timing
+from adventofcode.util import timing
 
 
 P3 = namedtuple('p3', ['x', 'y', 'z'])

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-from util import timing, Direction
+from adventofcode.util import timing, Direction
 
 
 VECTORS = {

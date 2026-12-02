@@ -7,7 +7,7 @@ https://adventofcode.com/2017/day/25
 import logging  # noqa: F401
 from collections import defaultdict, namedtuple
 
-from util import timing
+from adventofcode.util import timing
 
 
 State = namedtuple('state', ['name', 'actions'])

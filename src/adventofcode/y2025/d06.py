@@ -9,7 +9,7 @@ from collections import defaultdict, deque
 from functools import reduce
 from operator import add, mul
 
-from util import timing
+from adventofcode.util import timing
 
 
 def parse(stream) -> str:

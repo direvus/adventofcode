@@ -8,7 +8,7 @@ import logging  # noqa: F401
 import operator
 from functools import reduce
 
-from util import timing
+from adventofcode.util import timing
 
 
 def parse(stream) -> list[list]:

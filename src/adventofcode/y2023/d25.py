@@ -2,7 +2,7 @@
 from collections import defaultdict
 from itertools import pairwise
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Graph:

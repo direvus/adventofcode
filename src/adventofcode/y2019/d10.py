@@ -7,7 +7,7 @@ https://adventofcode.com/2019/day/10
 import logging  # noqa: F401
 from math import gcd, atan2
 
-from util import NINF, τ, get_manhattan_distance, timing
+from adventofcode.util import NINF, τ, get_manhattan_distance, timing
 
 
 def move(point: tuple, vector: tuple) -> tuple:

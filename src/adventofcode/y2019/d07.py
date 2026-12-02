@@ -7,7 +7,7 @@ https://adventofcode.com/2019/day/7
 import logging  # noqa: F401
 from itertools import permutations
 
-from util import NINF, timing
+from adventofcode.util import NINF, timing
 from y2019.intcode import Computer
 
 

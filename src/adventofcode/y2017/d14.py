@@ -7,7 +7,7 @@ https://adventofcode.com/2017/day/14
 import logging  # noqa: F401
 
 from y2017.d10 import get_hash
-from util import timing
+from adventofcode.util import timing
 
 
 class Grid:

@@ -7,7 +7,7 @@ https://adventofcode.com/2021/day/9
 import logging  # noqa: F401
 from math import prod
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Grid:

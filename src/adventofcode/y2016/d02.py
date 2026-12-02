@@ -1,4 +1,4 @@
-from util import Point
+from adventofcode.util import Point
 
 
 SIZE = 3

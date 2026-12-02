@@ -7,7 +7,7 @@ https://adventofcode.com/2017/day/9
 import logging  # noqa: F401
 from io import StringIO
 
-from util import timing
+from adventofcode.util import timing
 
 
 def parse_stream(stream) -> tuple:

@@ -2,7 +2,7 @@ import logging
 from collections import defaultdict
 from _md5 import md5
 
-from util import PriorityQueue
+from adventofcode.util import PriorityQueue
 
 
 INF = float('inf')

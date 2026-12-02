@@ -7,7 +7,7 @@ https://adventofcode.com/2025/day/12
 import logging  # noqa: F401
 from functools import cache
 
-from util import timing
+from adventofcode.util import timing
 
 
 def rotate(rows: list[tuple]) -> list[tuple]:

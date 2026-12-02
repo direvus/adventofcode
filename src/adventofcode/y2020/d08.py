@@ -6,7 +6,7 @@ https://adventofcode.com/2020/day/8
 """
 import logging  # noqa: F401
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Computer:

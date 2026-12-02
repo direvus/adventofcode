@@ -8,7 +8,7 @@ import logging  # noqa: F401
 import math
 import os
 
-from util import timing
+from adventofcode.util import timing
 
 
 IMAGE_WIDTH = 420

@@ -7,7 +7,7 @@ https://adventofcode.com/2020/day/10
 import logging  # noqa: F401
 from collections import defaultdict, Counter
 
-from util import timing
+from adventofcode.util import timing
 
 
 def parse(stream) -> list[int]:

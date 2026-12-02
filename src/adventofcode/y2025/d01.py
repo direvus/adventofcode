@@ -6,7 +6,7 @@ https://adventofcode.com/2025/day/1
 """
 import logging  # noqa: F401
 
-from util import timing
+from adventofcode.util import timing
 
 
 def parse(stream) -> list[int]:

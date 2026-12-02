@@ -7,7 +7,7 @@ https://adventofcode.com/2021/day/7
 import logging  # noqa: F401
 from functools import cache
 
-from util import timing, INF
+from adventofcode.util import timing, INF
 
 
 def parse(stream) -> tuple[int]:

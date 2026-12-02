@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import deque
 from operator import add, mul
 
-from util import timing
+from adventofcode.util import timing
 
 
 def concat_int(a: int, b: int) -> int:

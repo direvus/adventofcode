@@ -6,7 +6,7 @@ https://adventofcode.com/2024/day/25
 """
 import logging  # noqa: F401
 
-from util import timing
+from adventofcode.util import timing
 
 
 SIZE = 5

@@ -6,7 +6,7 @@ https://adventofcode.com/2021/day/17
 """
 import logging  # noqa: F401
 
-from util import timing, NINF
+from adventofcode.util import timing, NINF
 
 
 def parse(stream) -> tuple:

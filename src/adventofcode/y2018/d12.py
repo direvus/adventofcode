@@ -6,7 +6,7 @@ https://adventofcode.com/2018/day/12
 """
 import logging  # noqa: F401
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Farm:

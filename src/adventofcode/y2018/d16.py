@@ -6,7 +6,7 @@ https://adventofcode.com/2018/day/16
 """
 import logging  # noqa: F401
 
-from util import timing
+from adventofcode.util import timing
 
 
 OPCODES = (

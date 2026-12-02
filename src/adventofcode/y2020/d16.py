@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from math import prod
 
 from spans import SpanSet
-from util import timing
+from adventofcode.util import timing
 
 
 class Tickets:

@@ -10,7 +10,7 @@ from collections import deque
 from copy import deepcopy
 from operator import add, mul
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Monkey:

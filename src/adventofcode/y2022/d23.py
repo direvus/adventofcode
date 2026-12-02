@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import deque, Counter
 from functools import cache
 
-from util import timing
+from adventofcode.util import timing
 
 
 VECTORS = (

@@ -8,7 +8,7 @@ import logging  # noqa: F401
 
 import numpy as np
 
-from util import jit, timing
+from adventofcode.util import jit, timing
 
 
 BASE = (0, 1, 0, -1)

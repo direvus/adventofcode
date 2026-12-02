@@ -7,7 +7,7 @@ https://adventofcode.com/2020/day/4
 import logging  # noqa: F401
 import re
 
-from util import timing
+from adventofcode.util import timing
 
 
 REQUIRED = {'byr', 'iyr', 'eyr', 'hgt', 'hcl', 'ecl', 'pid'}

@@ -9,7 +9,7 @@ import re
 from collections import defaultdict
 from itertools import combinations
 
-from util import timing, INF, NINF, PriorityQueue
+from adventofcode.util import timing, INF, NINF, PriorityQueue
 
 
 PATTERN = re.compile(

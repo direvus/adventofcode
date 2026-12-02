@@ -7,7 +7,7 @@ https://adventofcode.com/2018/day/9
 import logging  # noqa: F401
 from collections import defaultdict
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Node:

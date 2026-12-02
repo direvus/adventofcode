@@ -3,7 +3,7 @@ from collections import namedtuple
 from itertools import combinations
 
 from matrix import solve_gaussian
-from util import timing
+from adventofcode.util import timing
 
 
 Line = namedtuple('line', ['a', 'b'])

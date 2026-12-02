@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import defaultdict
 from functools import cache
 
-from util import timing, PriorityQueue, INF
+from adventofcode.util import timing, PriorityQueue, INF
 
 
 COSTS = {'A': 1, 'B': 10, 'C': 100, 'D': 1000}

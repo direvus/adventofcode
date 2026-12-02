@@ -7,7 +7,7 @@ https://adventofcode.com/2016/day/23
 import logging  # noqa: F401
 from math import factorial
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Computer:

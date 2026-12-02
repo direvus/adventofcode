@@ -9,7 +9,7 @@ from copy import deepcopy
 from itertools import combinations
 from math import lcm
 
-from util import timing
+from adventofcode.util import timing
 
 
 class Body:

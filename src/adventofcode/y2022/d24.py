@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import defaultdict
 from functools import cache
 
-from util import get_manhattan_distance, timing, INF, PriorityQueue
+from adventofcode.util import get_manhattan_distance, timing, INF, PriorityQueue
 
 
 FACING = ('>', 'v', '<', '^')

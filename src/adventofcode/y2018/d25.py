@@ -7,7 +7,7 @@ https://adventofcode.com/2018/day/25
 import logging  # noqa: F401
 from collections import namedtuple  # noqa: F401
 
-from util import get_manhattan_distance, timing
+from adventofcode.util import get_manhattan_distance, timing
 
 
 P = namedtuple('P', ('x', 'y', 'z', 't'))

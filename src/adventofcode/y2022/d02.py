@@ -6,7 +6,7 @@ https://adventofcode.com/2022/day/2
 """
 import logging  # noqa: F401
 
-from util import timing
+from adventofcode.util import timing
 
 SCORES = (1, 2, 3)
 CODES = {'A': 0, 'X': 0, 'B': 1, 'Y': 1, 'C': 2, 'Z': 2}
