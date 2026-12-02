@@ -24,3 +24,5 @@ optimisation = [
 all = [
     "adventofcode[terminal,visualisation,optimisation]"
 ]
+test = [
+]
