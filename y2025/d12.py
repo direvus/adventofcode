@@ -7,7 +7,6 @@ https://adventofcode.com/2025/day/12
 import logging  # noqa: F401
 from functools import cache
 
-from grid import SparseGrid
 from util import timing
 
 
@@ -145,7 +144,6 @@ def parse(stream) -> str:
     shapes = []
     for block in blocks[:-1]:
         lines = block.split('\n')
-        index = int(lines[0][:-1])
         shape = (tuple(int(x == '#') for x in line)
                  for line in lines[1:])
         shapes.append(tuple(shape))

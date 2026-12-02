@@ -68,7 +68,6 @@ class Machine:
 
     def find_joltage_presses(self):
         with timing(f"{self.joltages}"):
-            width = len(self.buttons)
             a = [
                     [int(i in b) for b in self.buttons] + [self.joltages[i]]
                     for i in range(len(self.joltages))]

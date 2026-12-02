@@ -5,7 +5,7 @@ Day 11: Reactor
 https://adventofcode.com/2025/day/11
 """
 import logging  # noqa: F401
-from collections import defaultdict, deque
+from collections import defaultdict
 from io import StringIO
 
 from util import timing

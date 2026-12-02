@@ -5,7 +5,6 @@ Day 17: Pyroclastic Flow
 https://adventofcode.com/2022/day/17
 """
 import logging  # noqa: F401
-from functools import cache
 
 from util import timing
 
