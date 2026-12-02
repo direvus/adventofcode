@@ -38,11 +38,13 @@ def get_rearranged_distance(program):
     counter = Counter(program)
     result = 0
     pos = 0
+    # Arrange target options in order of preference
+    options_index = tuple(
+        str(tuple(reversed(WAYPOINTS[i:] + WAYPOINTS[:i])))
+        for i in range(1, WAYPOINT_LENGTH + 1))
+
     for _ in range(len(program)):
-        # Arrange targets in order of preference
-        i = pos + 1
-        options = tuple(reversed(WAYPOINTS[i:] + WAYPOINTS[:i]))
-        logging.debug(f"At position {pos}, options are {options}")
+        options = options_index[pos]
         for option in options:
             if counter[option] > 0:
                 target = WAYPOINT_INDEX[option]
