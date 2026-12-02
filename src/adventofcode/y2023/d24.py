@@ -2,7 +2,7 @@
 from collections import namedtuple
 from itertools import combinations
 
-from matrix import solve_gaussian
+from adventofcode.matrix import solve_gaussian
 from adventofcode.util import timing
 
 

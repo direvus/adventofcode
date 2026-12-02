@@ -7,7 +7,7 @@ https://adventofcode.com/2022/day/15
 import logging  # noqa: F401
 import re
 
-from spans import SpanSet
+from adventofcode.spans import SpanSet
 from adventofcode.util import get_manhattan_distance, timing
 
 

@@ -1,6 +1,6 @@
 from PIL import Image
 
-import visualise
+from adventofcode.visualise import Sprite, Animation
 
 
 def parse(stream) -> list:
@@ -50,7 +50,7 @@ class Screen:
                 if self.rows[i][j] and (j, i) not in sprites:
                     x = 1 + (pixel.size[0] + 1) * j
                     y = 1 + (pixel.size[1] + 1) * i
-                    sprite = visualise.Sprite(
+                    sprite = Sprite(
                             pixel, (x, y),
                             start=time, fade_in=4, fade_out=4)
                     animation.add_element(sprite)
@@ -83,7 +83,7 @@ class Screen:
                 (pixel_size + 1) * self.height + 1,
                 )
         pixel = Image.open('assets/green_pixel_14.png')
-        anim = visualise.Animation(image_size, 24, '#000')
+        anim = Animation(image_size, 24, '#000')
         sprites = {}
         rate = 12  # frames per update
         t = 0

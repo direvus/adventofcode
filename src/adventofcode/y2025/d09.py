@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from itertools import combinations
 from operator import add
 
-import grid
+from adventofcode import grid
 from adventofcode.util import timing
 
 

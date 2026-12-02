@@ -6,7 +6,7 @@ https://adventofcode.com/2025/day/4
 """
 import logging  # noqa: F401
 
-import grid
+from adventofcode import grid
 from adventofcode.util import timing
 
 

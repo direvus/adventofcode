@@ -7,7 +7,7 @@ https://adventofcode.com/2024/day/12
 import logging  # noqa: F401
 from collections import deque
 
-from grid import Grid
+from adventofcode.grid import Grid
 from adventofcode.util import timing
 
 

@@ -7,7 +7,7 @@ https://adventofcode.com/2024/day/13
 import logging  # noqa: F401
 import re
 
-from matrix import solve_gaussian
+from adventofcode.matrix import solve_gaussian
 from adventofcode.util import timing
 
 

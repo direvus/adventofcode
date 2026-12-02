@@ -7,7 +7,7 @@ https://adventofcode.com/2025/day/7
 import logging  # noqa: F401
 from collections import defaultdict
 
-import grid
+from adventofcode import grid
 from adventofcode.util import timing
 
 

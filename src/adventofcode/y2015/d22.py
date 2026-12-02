@@ -11,7 +11,7 @@ from operator import add, sub
 
 from PIL import Image, ImageFont
 
-import visualise
+from adventofcode import visualise
 
 
 Player = namedtuple('player', ['health', 'mana'])

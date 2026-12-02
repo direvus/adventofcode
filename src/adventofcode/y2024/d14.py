@@ -10,7 +10,7 @@ from collections import OrderedDict
 from math import prod
 from operator import add, mod
 
-import visualise
+from adventofcode import visualise
 from adventofcode.util import timing
 
 

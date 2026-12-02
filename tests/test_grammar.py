@@ -1,6 +1,6 @@
 import unittest
 
-import grammar
+from adventofcode import grammar
 
 
 class TestGrammar(unittest.TestCase):
