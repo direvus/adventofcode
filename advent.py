@@ -222,7 +222,7 @@ def add_to_git_intent(*filenames):
 
 
 def run_interactive_setup(console, year: int, day: int):
-    filename = os.path.join(f'y{year}', f'd{day:02d}.py')
+    filename = os.path.join('src', 'adventofcode', f'y{year}', f'd{day:02d}.py')
     if os.path.exists(filename):
         return
 
