@@ -61,7 +61,7 @@ def add_unit_test(year: int, day: int) -> str:
                     f"    year = {year}")
         fp.write(
                 "\n"
-                f"    def test_y{year}d{day:02d}():\n"
+                f"    def test_y{year}d{day:02d}(self):\n"
                 f"        assert get_day_result(self.year, {day}) == (0, 0)\n"
                 )
     return filename
