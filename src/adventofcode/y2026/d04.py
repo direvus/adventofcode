@@ -62,6 +62,7 @@ def run(stream, test: bool = False):
         result1 = count_all_instructions(parsed)
 
     with timing("Part 2"):
-        result2 = 0
+        code = ''.join(parsed)
+        result2 = count_instructions(code)
 
     return (result1, result2)
