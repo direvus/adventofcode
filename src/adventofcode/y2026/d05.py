@@ -110,12 +110,25 @@ def get_all_numbers(buttons, max_presses):
     return result
 
 
+def find_numbers(buttons, limit=10000):
+    q = [0]
+    result = {0}
+    while q:
+        value = q.pop()
+        for button in buttons:
+            n = button.apply(value)
+            if n not in result and n < limit:
+                result.add(n)
+                q.append(n)
+    return result
+
+
 def run(stream, test: bool = False):
     with timing("Part 1"):
         parsed = parse(stream)
         result1 = sum(get_all_numbers(parsed, 3))
 
     with timing("Part 2"):
-        result2 = 0
+        result2 = sum(find_numbers(parsed))
 
     return (result1, result2)
