@@ -28,13 +28,29 @@ class Graph:
                 self.edge_counts[target] += 1
         return self
 
+    def find_adjacent(self, nodes):
+        result = set()
+        for node in nodes:
+            result |= self.edges[node]
+        return result
+
     def find_centre(self):
         corners = {k for k, v in self.edge_counts.items() if v == 2}
         edges = {k for k, v in self.edge_counts.items() if v == 3}
-        logging.debug(corners)
-        logging.debug(edges)
-        midlen = len(edges) // 4
-        return 0
+        visited = corners | edges
+        unvisited = set(self.edges.keys()) - visited
+
+        # Step in to the interior nodes that are reachable from the edges, and
+        # keep doing so until only node has not been visited, that one should
+        # be the centre node.
+        while len(unvisited) > 1:
+            new = self.find_adjacent(edges) - visited
+            edges = new
+            visited.update(new)
+            unvisited -= new
+
+        assert len(unvisited) == 1
+        return tuple(unvisited)[0]
 
 
 def parse(stream) -> str:
