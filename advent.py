@@ -430,6 +430,7 @@ if __name__ == '__main__':
     parser.add_argument('-t', '--test', action='store_true')
     parser.add_argument('-v', '--verbose', action='store_true')
     parser.add_argument('-d', '--draw', action='store_true')
+    parser.add_argument('-n', '--non-interactive', action='store_true')
     parser.add_argument('-i', '--input-file', required=False)
     parser.add_argument('year', type=int, nargs='?')
     parser.add_argument('day', type=int, nargs='?')
@@ -437,7 +438,9 @@ if __name__ == '__main__':
 
     configure_logging(args.verbose)
 
-    if args.year and args.day:
+    if args.non_interactive:
+        if not (args.year and args.day):
+            raise ValueError("Year and day positional arguments are required in non-interactive mode")
         retcode = run_day(
                 args.year, args.day, args.input_file, args.test, args.draw)
         sys.exit(retcode)

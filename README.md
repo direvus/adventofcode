@@ -41,20 +41,19 @@ There are also some optional dependencies to enable extra features:
 ## Usage
 
 To simply run the solution for a puzzle, execute `advent.py` at the top-level
-of the repository, with the year and day number as positional arguments, for
-example:
+of the repository, with the `-n/--non-interactive` option and the year and day
+number as positional arguments, for example:
 
 ```
-./advent.py 2023 9
+./advent.py -n 2023 9
 ```
 
-You can give the `-t/--test` argument to run the test case from the puzzle
+You can give the `-t/--test` option to run the test case from the puzzle
 explanation instead of the actual puzzle, `-v/--verbose` to enable debug
 logging, or `-d/--draw` to output a visualisation (if the puzzle code supports
 that).
 
-You can also run `./advent.py` without any arguments to enter an interactive
-mode which looks like this:
+You can also run `./advent.py` in an interactive mode which looks like this:
 
 ![Interactive mode screenshot](doc/advent-interactive.png)
 
