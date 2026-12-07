@@ -19,7 +19,8 @@ def toggle(lights, button):
 
 
 class Machine:
-    def __init__(self, lights: int, targets: set, buttons: tuple, joltages: tuple):
+    def __init__(
+            self, lights: int, targets: set, buttons: tuple, joltages: tuple):
         self.lights = lights
         self.targets = targets
         self.buttons = buttons
@@ -81,8 +82,9 @@ class Machine:
             options = [range(self.get_max_presses(i) + 1) for i in free]
 
             # Iterate through all viable number of presses for each of the free
-            # buttons, and plug those values back into the matrix to get the total
-            # number of button presses. Return the lowest such valid result
+            # buttons, and plug those values back into the matrix to get the
+            # total number of button presses. Return the lowest such valid
+            # result
             result = INF
             for p in product(*options):
                 total = sum(p)
@@ -105,7 +107,8 @@ def parse(stream) -> str:
         words = line.strip().split()
         lights = words[0][1:-1]  # Strip off square brackets
         targets = {i for i, x in enumerate(lights) if x == '#'}
-        buttons = [frozenset(map(int, x[1:-1].split(','))) for x in words[1:-1]]
+        buttons = [frozenset(map(
+                int, x[1:-1].split(','))) for x in words[1:-1]]
         joltages = tuple(map(int, words[-1][1:-1].split(',')))
         machine = Machine(len(lights), targets, buttons, joltages)
         machines.append(machine)

@@ -9,7 +9,7 @@ from collections import deque
 from functools import cache
 
 from adventofcode import grid
-from adventofcode.util import timing, INF
+from adventofcode.util import timing
 
 
 KEYPAD = {

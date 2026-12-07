@@ -201,7 +201,7 @@ def print_config_table(
     table = Table(
             box=box.ROUNDED,
             padding=(0, 4),
-            title=f"Configuration",
+            title="Configuration",
             show_lines=True)
     table.add_column('Setting')
     table.add_column('Value', style='cyan')
@@ -209,7 +209,9 @@ def print_config_table(
     table.add_row('Day', f'{day:02d}')
     table.add_row('URL', f'[link={url}]{url}[/link]')
     table.add_row('Logging level', '[red]Verbose[/]' if verbose else 'Normal')
-    table.add_row('Visualisations enabled', '[green]Yes[/]' if draw else '[red]No[/]')
+    table.add_row(
+            'Visualisations enabled',
+            '[green]Yes[/]' if draw else '[red]No[/]')
 
     console.print()
     console.print(table)
@@ -222,7 +224,8 @@ def add_to_git_intent(*filenames):
 
 
 def run_interactive_setup(console, year: int, day: int):
-    filename = os.path.join('src', 'adventofcode', f'y{year}', f'd{day:02d}.py')
+    filename = os.path.join(
+            'src', 'adventofcode', f'y{year}', f'd{day:02d}.py')
     if os.path.exists(filename):
         return
 
@@ -257,12 +260,12 @@ def run_interactive(
         verbose: bool = False, draw: bool = False):
     console = Console()
     title = (
-            r"              _                 _            __    _____          _       ",
-            r"     /\      | |               | |          / _|  / ____|        | |      ",
-            r"    /  \   __| |_   _____ _ __ | |_    ___ | |_  | |     ___   __| | ___  ",
-            r"   / /\ \ / _` \ \ / / _ \ '_ \| __|  / _ \|  _| | |    / _ \ / _` |/ _ \ ",
-            r"  / ____ \ (_| |\ V /  __/ | | | |_  | (_) | |   | |___| (_) | (_| |  __/ ",
-            r" /_/    \_\__,_| \_/ \___|_| |_|\__|  \___/|_|    \_____\___/ \__,_|\___| ",
+            r"              _                 _            __    _____          _       ",  # noqa: E501
+            r"     /\      | |               | |          / _|  / ____|        | |      ",  # noqa: E501
+            r"    /  \   __| |_   _____ _ __ | |_    ___ | |_  | |     ___   __| | ___  ",  # noqa: E501
+            r"   / /\ \ / _` \ \ / / _ \ '_ \| __|  / _ \|  _| | |    / _ \ / _` |/ _ \ ",  # noqa: E501
+            r"  / ____ \ (_| |\ V /  __/ | | | |_  | (_) | |   | |___| (_) | (_| |  __/ ",  # noqa: E501
+            r" /_/    \_\__,_| \_/ \___|_| |_|\__|  \___/|_|    \_____\___/ \__,_|\___| ",  # noqa: E501
             r"",
             )
     console.print('[bold yellow]' + '\n'.join(title) + '[/]')
@@ -320,13 +323,17 @@ def run_interactive(
             configure_logging(verbose)
             label = 'verbose' if verbose else 'normal'
             print_config_table(console, year, day, verbose, draw)
-            console.print(f':white_check_mark: OK, logging level is now [green]{label}[/]')
+            console.print(
+                    ':white_check_mark: OK, logging level is now '
+                    f'[green]{label}[/]')
 
         elif choice == 'D':
             draw = not draw
             label = 'enabled' if draw else 'disabled'
             print_config_table(console, year, day, verbose, draw)
-            console.print(f':white_check_mark: OK, drawing is now [green]{label}[/]')
+            console.print(
+                    ':white_check_mark: OK, drawing is now '
+                    f'[green]{label}[/]')
 
         elif choice == 'R':
             # Run in actual mode
@@ -354,7 +361,8 @@ def run_interactive(
             try:
                 download_input(year, day, filename)
                 console.print(
-                        '\n:white_check_mark: OK, it was downloaded :thumbs_up:')
+                        '\n:white_check_mark: OK, it was '
+                        'downloaded :thumbs_up:')
             except Exception as e:
                 console.print(
                         f'\n:x: Download failed: {e}')
@@ -392,27 +400,30 @@ def run_interactive(
 
         elif choice == 'S':
             # Select year and day
-            value = console.input(f'Select year: \\[[blue]{year}[/]] [yellow]>[/] ')
+            value = console.input(
+                    f'Select year: \\[[blue]{year}[/]] [yellow]>[/] ')
             if value != '':
                 try:
                     value = int(value)
                     current_year = datetime.date.today().year
                     if value < 2015 or value > current_year:
                         console.print(
-                                f'\n:x: Enter a year number between 2015 and {current_year}.')
+                                '\n:x: Enter a year number between 2015 and '
+                                f'{current_year}.')
                         continue
                 except ValueError:
                     console.print('\n:x: Yeah, nah.')
                     continue
                 year = value
 
-            value = console.input(f'Select day: \\[[blue]{day}[/]] [yellow]>[/] ')
+            value = console.input(
+                    f'Select day: \\[[blue]{day}[/]] [yellow]>[/] ')
             if value != '':
                 try:
                     value = int(value)
                     if value < 1 or value > 25:
                         console.print(
-                                f'\n:x: Enter a day number between 1 and 25.')
+                                '\n:x: Enter a day number between 1 and 25.')
                         continue
                 except ValueError:
                     console.print('\n:x: Yeah, nah.')
@@ -420,7 +431,9 @@ def run_interactive(
                 day = value
 
             console.print()
-            console.print(f':white_check_mark: OK, selected [green]{year} day {day}[/]')
+            console.print(
+                    ':white_check_mark: OK, selected '
+                    f'[green]{year} day {day}[/]')
             create_dirs(year, day)
             run_interactive_setup(console, year, day)
 
@@ -440,7 +453,9 @@ if __name__ == '__main__':
 
     if args.non_interactive:
         if not (args.year and args.day):
-            raise ValueError("Year and day positional arguments are required in non-interactive mode")
+            raise ValueError(
+                    "Year and day positional arguments are required "
+                    "in non-interactive mode")
         retcode = run_day(
                 args.year, args.day, args.input_file, args.test, args.draw)
         sys.exit(retcode)

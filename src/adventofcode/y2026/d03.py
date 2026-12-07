@@ -17,9 +17,12 @@ class TreeGrid(SparseGrid):
         x1, y1 = start
         x2 = x1 + size - 1
         y2 = y1 + size - 1
-    
+
         logging.debug(f"{start} for {size}")
-        return ((x1, y2) in self.cells and (x2, y1) in self.cells and (x2, y2) in self.cells)
+        return (
+                (x1, y2) in self.cells and
+                (x2, y1) in self.cells and
+                (x2, y2) in self.cells)
 
     def count_squares(self, start):
         x, y = start
@@ -27,7 +30,7 @@ class TreeGrid(SparseGrid):
         return sum(int(self.has_square(start, n)) for n in range(2, limit + 1))
 
     def count_all_squares(self):
-        return(sum(self.count_squares(x) for x in self.cells))
+        return sum(self.count_squares(x) for x in self.cells)
 
 
 class RotatableTreeGrid(TreeGrid):
@@ -55,6 +58,7 @@ class RotatableTreeGrid(TreeGrid):
             if self.has_square(a, b):
                 result += 1
         return result
+
 
 def run(stream, test: bool = False):
     with timing("Part 1"):

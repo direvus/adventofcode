@@ -5,8 +5,6 @@ Day 4: Perilous Pier
 https://adventofcode.com/2026/day/4
 """
 import logging  # noqa: F401
-import math
-import re
 
 from collections import Counter
 
@@ -18,7 +16,6 @@ def parse(stream) -> str:
 
 
 def is_valid(code, size):
-    length = len(code)
     sub = list(code[:size])
     for i, c in enumerate(code[size:]):
         j = i % size
@@ -43,8 +40,7 @@ def count_instructions(code):
     # Disregard trailing question marks
     trim = code.rstrip('?')
     length = len(trim)
-    
-    pat = re.compile('^' + trim.replace('?', '.'))
+
     for size in range(num, length + 1):
         if is_valid(trim, size):
             logging.debug(f"{trim} for {size}")

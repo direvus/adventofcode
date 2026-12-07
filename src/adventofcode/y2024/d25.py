@@ -33,6 +33,7 @@ def parse_block(stream):
         i += 1
     return result
 
+
 def parse(stream) -> str:
     locks = []
     keys = []

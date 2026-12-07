@@ -125,7 +125,6 @@ def run(stream, test=False):
         n = steps // w
         with timing(f"Executing {count} steps"):
             points = walk_grid2(grid, count)
-            total = len(points)
 
         full_odd = len(set(get_square_points(points, h, w, 0, 0)))
         full_even = len(set(get_square_points(points, h, w, 1, 0)))

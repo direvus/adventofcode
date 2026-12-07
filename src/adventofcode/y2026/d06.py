@@ -9,7 +9,6 @@ import math
 from collections import defaultdict
 
 from adventofcode.util import timing
-from adventofcode.grid import get_distance
 
 
 class Graph:

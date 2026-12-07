@@ -5,7 +5,7 @@ Day 23: LAN Party
 https://adventofcode.com/2024/day/23
 """
 import logging  # noqa: F401
-from collections import defaultdict, deque
+from collections import defaultdict
 from itertools import combinations
 
 from adventofcode.util import timing

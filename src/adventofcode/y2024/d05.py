@@ -86,7 +86,10 @@ def fix(production, rules) -> tuple:
 
 
 def get_corrected_middle_pages(rules, productions) -> list:
-    result = [get_middle_page(fix(x, rules)) for x in productions if not is_valid(x, rules)]
+    result = [
+            get_middle_page(fix(x, rules))
+            for x in productions
+            if not is_valid(x, rules)]
     return result
 
 

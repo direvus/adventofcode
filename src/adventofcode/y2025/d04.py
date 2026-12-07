@@ -17,7 +17,9 @@ class Grid(grid.Grid):
     def is_accessible(self, cell):
         if not self.get_value(cell):
             return False
-        neighbours = len({x for x in self.get_surround(cell) if self.get_value(x)})
+        neighbours = len({
+                x for x in self.get_surround(cell)
+                if self.get_value(x)})
         return neighbours < 4
 
     def count_accessible(self):

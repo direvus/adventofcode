@@ -7,7 +7,8 @@ https://adventofcode.com/2021/day/15
 import logging  # noqa: F401
 from collections import defaultdict
 
-from adventofcode.util import get_manhattan_distance, timing, INF, PriorityQueue
+from adventofcode.util import (
+        get_manhattan_distance, timing, INF, PriorityQueue)
 
 
 class Grid:

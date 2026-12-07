@@ -50,10 +50,10 @@ class Grid(grid.SparseGrid):
             # Loop back to the beginning to close the polygon
             self.add_line(prev, self.corners[0])
 
-        self.verticals.sort(key=lambda l: l[0][0])
-        self.horizontals.sort(key=lambda l: l[0][1])
-        self.vbreaks.sort(key=lambda l: l[0][0])
-        self.hbreaks.sort(key=lambda l: l[0][1])
+        self.verticals.sort(key=lambda v: v[0][0])
+        self.horizontals.sort(key=lambda v: v[0][1])
+        self.vbreaks.sort(key=lambda v: v[0][0])
+        self.hbreaks.sort(key=lambda v: v[0][1])
 
     def add_line(self, a, b):
         if a[0] == b[0]:
@@ -67,7 +67,8 @@ class Grid(grid.SparseGrid):
             if v[0] < 0:
                 self.hbreaks.append((a, b))
         else:
-            raise Exception(f"Line {a} -> {b} is neither vertical nor horizontal!")
+            raise ValueError(
+                    f"Line {a} -> {b} is neither vertical nor horizontal!")
 
     def find_largest_rect(self):
         self.areas = [
@@ -116,15 +117,15 @@ class Grid(grid.SparseGrid):
 
         x, y = point
         # Check if the point happens to lie on a horizontal line.
-        for l in self.horizontals:
-            if l[0][1] != y:
+        for line in self.horizontals:
+            if line[0][1] != y:
                 continue
-            x1, x2 = sorted((l[0][0], l[1][0]))
+            x1, x2 = sorted((line[0][0], line[1][0]))
             if x1 <= x and x2 >= x:
                 return True
 
         # Get all the vertical lines that intersect with the point's Y-value.
-        verts = [l for l in self.verticals if line_intersects_y(l, y)]
+        verts = [line for line in self.verticals if line_intersects_y(line, y)]
 
         # The list of verticals is already in sorted X order, so we can step
         # through until we find a line with X value greater than the point's,

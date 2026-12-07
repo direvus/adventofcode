@@ -40,6 +40,7 @@ def count_zero_clicks(moves):
                 result += 1
     return result
 
+
 def run(stream, test: bool = False):
     with timing("Part 1"):
         parsed = tuple(parse(stream))
