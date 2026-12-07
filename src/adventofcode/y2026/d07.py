@@ -7,7 +7,7 @@ https://adventofcode.com/2026/day/7
 import logging  # noqa: F401
 import re
 from collections import defaultdict
-from operator import add
+from operator import add, sub
 
 from adventofcode.util import timing
 
@@ -19,8 +19,9 @@ RE_BETWEEN = re.compile(r'^([A-Z]+) is between ([A-Z]+) and ([A-Z]+)$')
 
 class Graph:
     def __init__(self):
-        self.nodes = {}
-        self.depends = defaultdict(set)
+        self.coords = {}
+        self.rules = defaultdict(list)
+        self.search = defaultdict(set)
 
     def parse(self, stream):
         for line in stream:
@@ -30,7 +31,7 @@ class Graph:
                 node, x, y = m.groups()
                 x = int(x)
                 y = int(y)
-                self.nodes[node] = Node((x, y))
+                self.coords[node] = (x, y)
                 continue
 
             m = RE_FROM.search(line)
@@ -38,60 +39,87 @@ class Graph:
                 node, x, y, src = m.groups()
                 x = int(x)
                 y = int(y)
-                self.depends[node] = {src}
-                self.nodes[node] = FromNode(src, x, y)
+                self.rules[node].append(FromRule(src, x, y))
+                self.rules[src].append(FromRule(node, -x, -y))
                 continue
 
             m = RE_BETWEEN.search(line)
             if m:
                 node, a, b = m.groups()
-                self.depends[node] = {a, b}
-                self.nodes[node] = BetweenNode(a, b)
+                self.rules[node].append(BetweenRule(a, b))
+                self.rules[a].append(OppositeRule(node, b))
+                self.rules[b].append(OppositeRule(node, a))
                 continue
 
             raise ValueError(f"Line '{line}' did not match any pattern")
         return self
 
     def get_coords(self, node):
-        return self.nodes[node].get_coords(self)
+        if node in self.coords:
+            if node in self.search:
+                del self.search[node]
+            return self.coords[node]
+
+        for rule in self.rules.get(node, []):
+            # Cycle prevention -- if we are already trying to resolve this
+            # rule, skip it.
+            rule_id = id(rule)
+            if rule_id in self.search.get(node, ()):
+                continue
+
+            self.search[node].add(rule_id)
+
+            coords = rule.get_coords(self)
+            if coords is not None:
+                self.coords[node] = coords
+                if node in self.search:
+                    del self.search[node]
+                return coords
+        return None
 
 
-class Node:
-    coords = None
-
-    def __init__(self, coords):
-        self.coords = coords
-
-    def resolve_coords(self, graph):
+class Rule:
+    def get_coords(self, graph):
         raise NotImplementedError()
 
-    def get_coords(self, graph):
-        if self.coords:
-            return self.coords
 
-        self.coords = self.resolve_coords(graph)
-        return self.coords
-
-
-class FromNode(Node):
+class FromRule(Rule):
     def __init__(self, source, x, y):
         self.source = source
         self.move = (x, y)
 
-    def resolve_coords(self, graph):
+    def get_coords(self, graph):
         source_coords = graph.get_coords(self.source)
+        if source_coords is None:
+            return None
         return tuple(map(add, source_coords, self.move))
 
 
-class BetweenNode(Node):
+class BetweenRule(Rule):
     def __init__(self, a, b):
         self.a = a
         self.b = b
 
-    def resolve_coords(self, graph):
+    def get_coords(self, graph):
         a = graph.get_coords(self.a)
         b = graph.get_coords(self.b)
+        if a is None or b is None:
+            return None
         return tuple((a[i] + b[i]) // 2 for i in range(2))
+
+
+class OppositeRule(Rule):
+    def __init__(self, a, b):
+        self.a = a
+        self.b = b
+
+    def get_coords(self, graph):
+        a = graph.get_coords(self.a)
+        b = graph.get_coords(self.b)
+        if a is None or b is None:
+            return None
+        delta = tuple(map(sub, a, b))
+        return tuple(map(add, a, delta))
 
 
 def parse(stream) -> str:
@@ -104,6 +132,10 @@ def run(stream, test: bool = False):
         result1 = graph.get_coords('SHOVEL')
 
     with timing("Part 2"):
-        result2 = 0
+        if test:
+            # Part 2 doesn't work with the example input
+            result2 = 0
+        else:
+            result2 = graph.get_coords('X')
 
     return (result1, result2)
