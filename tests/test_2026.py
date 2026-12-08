@@ -30,3 +30,6 @@ class TestSolutions2026(unittest.TestCase):
 
     def test_y2026d07(self):
         assert get_day_result(self.year, 7) == ('10185,13797', None)
+
+    def test_y2026d08(self):
+        assert get_day_result(self.year, 8) == ('dceacbed', 0)
