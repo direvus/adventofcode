@@ -29,4 +29,4 @@ class TestSolutions2026(unittest.TestCase):
         assert get_day_result(self.year, 6) == (6, (12, 22))
 
     def test_y2026d07(self):
-        assert get_day_result(self.year, 7) == ((10185, 13797), 0)
+        assert get_day_result(self.year, 7) == ('10185,13797', None)
