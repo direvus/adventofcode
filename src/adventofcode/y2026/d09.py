@@ -19,6 +19,14 @@ CONNECTIONS = {
         'L': {(1, 0), (0, -1)},
         'J': {(-1, 0), (0, -1)},
         }
+COSTS = {
+        '-': 3,
+        '|': 2,
+        'F': 5,
+        '7': 7,
+        'L': 11,
+        'J': 13,
+        }
 
 
 class Board(Grid):
@@ -86,6 +94,23 @@ class Board(Grid):
                 return result
             result |= found
 
+    def get_print_time(self, position):
+        """Return the print time for the given cell.
+
+        If the trace is not known, return zero. Otherwise, return the base time
+        for the trace type multiplied by the position factor for the cell.
+        """
+        base = COSTS.get(self.get_value(position), 0)
+        if base == 0:
+            return 0
+
+        x, y = position
+        factor = x * 1000 + y + 1
+        return base * factor
+
+    def get_total_print_time(self):
+        return sum(self.get_print_time(p) for p in self.iter_cells())
+
     def __str__(self):
         lines = []
         for y in range(self.height):
@@ -101,8 +126,7 @@ def run(stream, test: bool = False):
     with timing("Part 1"):
         board = parse(stream)
         board.find_all_traces()
-        print(str(board))
-        result1 = 0
+        result1 = board.get_total_print_time()
 
     with timing("Part 2"):
         result2 = 0
