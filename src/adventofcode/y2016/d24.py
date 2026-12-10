@@ -7,7 +7,8 @@ https://adventofcode.com/2016/day/24
 import logging  # noqa: F401
 from itertools import combinations, permutations
 
-from adventofcode.util import timing, infinidict, get_manhattan_distance, PriorityQueue
+from adventofcode.util import (
+        INF, timing, infinidict, get_manhattan_distance, PriorityQueue)
 
 
 TARGETS = '0123456789'
