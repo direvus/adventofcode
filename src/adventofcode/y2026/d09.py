@@ -5,19 +5,32 @@ Day 9: Peaceful Parlor
 https://adventofcode.com/2026/day/9
 """
 import logging  # noqa: F401
-from operator import add, sub, neg
+from operator import add, sub
 
 from adventofcode.grid import Grid
 from adventofcode.util import timing
 
 
+LEFT = (-1, 0)
+RIGHT = (1, 0)
+UP = (0, -1)
+DOWN = (0, 1)
+
 CONNECTIONS = {
-        '-': {(-1, 0), (1, 0)},
-        '|': {(0, -1), (0, 1)},
-        'F': {(1, 0), (0, 1)},
-        '7': {(-1, 0), (0, 1)},
-        'L': {(1, 0), (0, -1)},
-        'J': {(-1, 0), (0, -1)},
+        '-': {LEFT, RIGHT},
+        '|': {UP, DOWN},
+        'F': {RIGHT, DOWN},
+        '7': {LEFT, DOWN},
+        'L': {RIGHT, UP},
+        'J': {LEFT, UP},
+        }
+MOVES = {
+        '-': {RIGHT: RIGHT, LEFT: LEFT},
+        '|': {UP: UP, DOWN: DOWN},
+        'F': {LEFT: DOWN, UP: RIGHT},
+        '7': {RIGHT: DOWN, UP: LEFT},
+        'L': {LEFT: UP, DOWN: RIGHT},
+        'J': {RIGHT: UP, DOWN: LEFT},
         }
 COSTS = {
         '-': 3,
@@ -27,10 +40,47 @@ COSTS = {
         'L': 11,
         'J': 13,
         }
+EXCLUSIONS = {
+        'F': {
+            ((1, 1), 'J'),
+            },
+        '7': {
+            ((-1, 1), 'L'),
+            },
+        'L': {
+            ((1, -1), '7'),
+            },
+        'J': {
+            ((-1, -1), 'F'),
+            },
+        }
+DRAWING = {
+        '#': '░',
+        '.': '·',
+        '-': '─',
+        '|': '│',
+        'F': '╭',
+        '7': '╮',
+        'L': '╰',
+        'J': '╯',
+        }
+
+
+class InvalidBoard(ValueError):
+    pass
 
 
 class Board(Grid):
-    total_traces = None
+    unknown_count = 0
+    trace_count = 0
+    loop_detection_limit = 0
+
+    def parse_cell(self, position: tuple, value: str | int):
+        if value == '.':
+            self.unknown_count += 1
+        if value != '#':
+            self.trace_count += 1
+        return value
 
     def get_valid_neighbours(self, position):
         neighbours = self.get_adjacent(position)
@@ -51,6 +101,15 @@ class Board(Grid):
             return known
         return unknown | known
 
+    def set_trace(self, position, value):
+        self.cells[position[1]][position[0]] = value
+        if value == '.':
+            self.unknown_count += 1
+        else:
+            # Assumes we won't use set_trace with '#'
+            self.unknown_count -= 1
+        return value
+
     def find_trace(self, position):
         """Return the trace type for `position`, if it can be determined."""
         neighbours = self.get_valid_neighbours(position)
@@ -61,6 +120,23 @@ class Board(Grid):
         for trace, connects in CONNECTIONS.items():
             if vectors == connects:
                 return trace
+
+    def has_exclusion(self, position, trace):
+        """Return whether `trace` at `position` would be excluded.
+
+        Exclusions check for situations like:
+
+        .7
+        L.
+
+        This would inevitably lead to a small closed loop that will be
+        expensive to detect later on.
+        """
+        for v, x in EXCLUSIONS.get(trace, []):
+            p = tuple(map(add, position, v))
+            if self.get_value(p) == x:
+                return True
+        return False
 
     def get_trace_options(self, position):
         """Return the possible traces for `position`."""
@@ -78,7 +154,9 @@ class Board(Grid):
         for trace, connects in CONNECTIONS.items():
             if not required.issubset(connects):
                 continue
-            if connects.issubset(vectors):
+            if not connects.issubset(vectors):
+                continue
+            if not self.has_exclusion(position, trace):
                 result.add(trace)
         return result
 
@@ -104,8 +182,7 @@ class Board(Grid):
 
             trace = self.find_trace(p)
             if trace is not None:
-                x, y = p
-                self.cells[y][x] = trace
+                self.set_trace(p, trace)
                 result.add(p)
         return result
 
@@ -123,45 +200,76 @@ class Board(Grid):
             result |= found
         return result
 
-    def get_next_move(self, position, trace, move):
-        reverse = tuple(map(neg, move))
-        vectors = CONNECTIONS[trace] - {reverse}
-        return tuple(vectors)[0]
+    def get_next_move(self, trace, move=None):
+        if move is None:
+            return tuple(MOVES[trace].values())[0]
+        return MOVES[trace][move]
 
     def find_next_unknown(self, start, position, move):
         trace = self.get_value(position)
         while trace != '.':
-            move = self.get_next_move(position, trace, move)
+            move = self.get_next_move(trace, move)
             position = tuple(map(add, position, move))
             if position == start:
                 return (None, None)
             trace = self.get_value(position)
         return position, move
 
-    def get_total_traces(self):
-        if self.total_traces is not None:
-            return self.total_traces
+    def has_loop(self, start, trace):
+        """Detect loops in paths.
 
-        self.total_traces = 0
-        for p in self.iter_cells():
-            value = self.get_value(p)
-            if value != '#':
-                self.total_traces += 1
-        return self.total_traces
-
-    def is_complete(self, start):
-        total = self.get_total_traces()
-
-        count = 0
+        Walk along the path from `start`, supposing that `start` has `trace`.
+        If a loop is detected within `limit` steps, return True. If the path
+        encounters an unknown cell, or exceeds `limit` steps without returning
+        to `start`, return False.
+        """
         position = start
-        move = (0, 0)
-        while True:
-            trace = self.get_value(position)
-            move = self.get_next_move(position, trace, move)
+        move = None
+        count = 0
+        while trace != '.' and count < self.loop_detection_limit:
+            move = self.get_next_move(trace, move)
             position = tuple(map(add, position, move))
             count += 1
             if position == start:
-                return count == total
+                return True
+            trace = self.get_value(position)
+        return False
+
+    def is_complete(self, start):
+        if self.unknown_count > 0:
+            return False
+
+        position = start
+        move = None
+        count = 0
+        while True:
+            trace = self.get_value(position)
+            move = self.get_next_move(trace, move)
+            position = tuple(map(add, position, move))
+            count += 1
+            if position == start:
+                return count == self.trace_count
+
+    def find_adjacent_traces(self, position):
+        q = [position]
+        modified = set()
+        while q:
+            p = q.pop()
+            for n in self.get_adjacent(p):
+                if self.get_value(n) != '.':
+                    continue
+                options = self.get_trace_options(n)
+                num_options = len(options)
+                if num_options == 0:
+                    return modified, False
+                elif num_options == 1:
+                    trace = tuple(options)[0]
+                    if self.has_exclusion(n, trace) or self.has_loop(n, trace):
+                        return modified, False
+                    self.set_trace(n, trace)
+                    modified.add(n)
+                    q.append(n)
+        return modified, True
 
     def find_path(self, start, position, move):
         """Find a route across the board."""
@@ -172,20 +280,25 @@ class Board(Grid):
         options = self.get_trace_options(position)
         x, y = position
         for option in options:
-            self.cells[y][x] = option
-            modified = self.find_all_traces()
-            if self.find_path(start, position, move):
+            self.set_trace(position, option)
+            modified, valid = self.find_adjacent_traces(position)
+
+            if valid and self.find_path(start, position, move):
                 return True
-            # OK, that didn't work out, revert all the modified cells.
-            for mx, my in modified:
-                self.cells[my][mx] = '.'
-        # None of the options were viable, revert this cell too.
-        self.cells[y][x] = '.'
+            else:
+                # OK, that option didn't work out, revert all the modified
+                # cells.
+                for m in modified:
+                    self.set_trace(m, '.')
+        # None of the options were viable, revert this cell and signal failure
+        # back to the caller.
+        self.set_trace(position, '.')
         return False
 
     def find_full_path(self):
+        self.loop_detection_limit = self.trace_count // 4
         start = self.get_first_trace()
-        move = (0, 0)
+        move = None
         if not self.find_path(start, start, move):
             raise ValueError("No path found!")
 
@@ -210,7 +323,7 @@ class Board(Grid):
     def __str__(self):
         lines = []
         for y in range(self.height):
-            lines.append(''.join(self.cells[y]))
+            lines.append(''.join([DRAWING[c] for c in self.cells[y]]))
         return '\n'.join(lines)
 
 
