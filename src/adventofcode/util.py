@@ -2,7 +2,7 @@ import heapq
 import logging
 import math
 import time
-from collections import namedtuple
+from collections import defaultdict, namedtuple
 from contextlib import contextmanager
 from enum import Enum, auto
 from fractions import Fraction
@@ -143,6 +143,10 @@ class PriorityQueue:
                 return entry
             self.deleted.discard(id(entry))
         raise KeyError('Cannot pop from empty priority queue')
+
+
+def infinidict() -> defaultdict:
+    return defaultdict(lambda: INF)
 
 
 @jit
