@@ -9,7 +9,7 @@ from collections import defaultdict
 from copy import deepcopy
 
 from adventofcode.util import (
-        get_manhattan_distance, timing, INF, PriorityQueue)
+        get_manhattan_distance, timing, infinidict, INF, PriorityQueue)
 
 
 def get_adjacent(position: tuple) -> set[tuple]:
@@ -123,7 +123,7 @@ class Game:
         """
         q = PriorityQueue()
         q.push(start, get_manhattan_distance(start, goal))
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[start] = 0
         explored = set()
 

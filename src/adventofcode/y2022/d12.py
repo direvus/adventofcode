@@ -5,11 +5,10 @@ Day 12: Hill Climbing Algorithm
 https://adventofcode.com/2022/day/12
 """
 import logging  # noqa: F401
-from collections import defaultdict
 from functools import cache
 
 from adventofcode.util import (
-        get_manhattan_distance, timing, INF, PriorityQueue)
+        get_manhattan_distance, timing, infinidict, INF, PriorityQueue)
 
 
 @cache
@@ -80,7 +79,7 @@ class Grid:
         # AStar
         q = PriorityQueue()
         q.push(start, get_manhattan_distance(start, self.goal))
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[start] = 0
 
         while q:

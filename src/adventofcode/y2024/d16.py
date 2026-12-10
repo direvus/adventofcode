@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import defaultdict, deque
 
 from adventofcode import grid
-from adventofcode.util import timing, INF, PriorityQueue
+from adventofcode.util import timing, infinidict, PriorityQueue
 
 
 class Grid(grid.SparseGrid):
@@ -31,7 +31,7 @@ class Grid(grid.SparseGrid):
         facing = 1  # East
         node = (self.start, facing)
         q.push(node, grid.get_distance(self.start, self.end))
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[node] = 0
         trace = defaultdict(set)
         ends = set()

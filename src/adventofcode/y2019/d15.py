@@ -5,10 +5,9 @@ Day 15: Oxygen System
 https://adventofcode.com/2019/day/15
 """
 import logging  # noqa: F401
-from collections import defaultdict
 
 from adventofcode.util import (
-        INF, PriorityQueue, get_manhattan_distance, timing)
+        infinidict, PriorityQueue, get_manhattan_distance, timing)
 from adventofcode.y2019.intcode import Computer
 
 
@@ -128,7 +127,7 @@ class Grid:
         """
         q = PriorityQueue()
         q.push(start, get_manhattan_distance(start, goal))
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[start] = 0
 
         while q:

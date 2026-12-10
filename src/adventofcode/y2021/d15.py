@@ -5,10 +5,9 @@ Day 15: Chiton
 https://adventofcode.com/2021/day/15
 """
 import logging  # noqa: F401
-from collections import defaultdict
 
 from adventofcode.util import (
-        get_manhattan_distance, timing, INF, PriorityQueue)
+        get_manhattan_distance, timing, infinidict, PriorityQueue)
 
 
 class Grid:
@@ -57,7 +56,7 @@ class Grid:
         # AStar
         q = PriorityQueue()
         q.push(start, get_manhattan_distance(start, goal))
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[start] = 0
 
         while q:

@@ -5,11 +5,11 @@ Day 20: Race Condition
 https://adventofcode.com/2024/day/20
 """
 import logging  # noqa: F401
-from collections import defaultdict, Counter
+from collections import Counter
 from functools import cache
 
 from adventofcode import grid
-from adventofcode.util import timing, INF, PriorityQueue
+from adventofcode.util import timing, infinidict, PriorityQueue
 
 
 def parse(stream) -> str:
@@ -39,7 +39,7 @@ class Grid(grid.SparseGrid):
         q = PriorityQueue()
         node = self.start
         q.push(node, grid.get_distance(self.start, self.end))
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[node] = 0
         trace = {}
 

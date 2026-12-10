@@ -9,7 +9,7 @@ import re
 from collections import defaultdict
 from itertools import combinations
 
-from adventofcode.util import timing, INF, NINF, PriorityQueue
+from adventofcode.util import timing, infinidict, NINF, PriorityQueue
 
 
 PATTERN = re.compile(
@@ -44,7 +44,7 @@ class Graph:
         # Dijkstra
         q = PriorityQueue()
         q.push(start, 0)
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[start] = 0
         explored = set()
         sources = {}

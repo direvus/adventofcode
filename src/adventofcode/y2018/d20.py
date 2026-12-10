@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import defaultdict
 
 from adventofcode.util import (
-        get_manhattan_distance, timing, INF, PriorityQueue)
+        get_manhattan_distance, timing, infinidict, INF, PriorityQueue)
 
 
 MOVES = {
@@ -78,7 +78,7 @@ class Graph:
     def __init__(self):
         self.nodes = set()
         self.edges = defaultdict(set)
-        self.dist = defaultdict(lambda: INF)
+        self.dist = infinidict()
 
     def build(self, exp: Exp):
         """Build the graph by walking through an Exp tree."""
@@ -155,7 +155,7 @@ class Graph:
         """
         # Use a Dijkstra to get the shortest distance to each node in the
         # graph, and then return the largest one.
-        self.dist = defaultdict(lambda: INF)
+        self.dist = infinidict()
         self.dist[start] = 0
         q = PriorityQueue()
         explored = set()

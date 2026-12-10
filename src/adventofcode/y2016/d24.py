@@ -5,13 +5,11 @@ Day 24: Air Duct Spelunking
 https://adventofcode.com/2016/day/24
 """
 import logging  # noqa: F401
-from collections import defaultdict
 from itertools import combinations, permutations
 
-from adventofcode.util import timing, get_manhattan_distance, PriorityQueue
+from adventofcode.util import timing, infinidict, get_manhattan_distance, PriorityQueue
 
 
-INF = float('inf')
 TARGETS = '0123456789'
 
 
@@ -51,7 +49,7 @@ class Grid:
     def find_shortest_path(self, start, goal) -> int:
         q = PriorityQueue()
         q.push(start, get_manhattan_distance(start, goal))
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[start] = 0
 
         while q:

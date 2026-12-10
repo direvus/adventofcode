@@ -5,10 +5,9 @@ Day 22: Mode Maze
 https://adventofcode.com/2018/day/22
 """
 import logging  # noqa: F401
-from collections import defaultdict
 
 from adventofcode.util import (
-        get_manhattan_distance, timing, INF, PriorityQueue)
+        get_manhattan_distance, timing, infinidict, PriorityQueue)
 
 
 TYPES = '.=|'
@@ -110,7 +109,7 @@ class Grid:
         start = (0, 0, 1)
         goal = self.target + (1,)
         q.push(start, sum(self.target))
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[start] = 0
         trace = {}
 

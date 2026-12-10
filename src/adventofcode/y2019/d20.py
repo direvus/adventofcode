@@ -8,7 +8,7 @@ import logging  # noqa: F401
 import string
 from collections import defaultdict
 
-from adventofcode.util import INF, PriorityQueue, timing
+from adventofcode.util import infinidict, PriorityQueue, timing
 
 
 class Graph:
@@ -140,7 +140,7 @@ class Grid:
         self.graph.simplify(keep)
 
     def find_path(self) -> int:
-        self.dist = defaultdict(lambda: INF)
+        self.dist = infinidict
         self.dist[self.start] = 0
         q = PriorityQueue()
         explored = set()
@@ -183,7 +183,7 @@ class LevelGrid(Grid):
     def find_path(self) -> int | None:
         logging.debug(sorted(self.graph.nodes, key=lambda x: (x[1], x[0])))
         logging.debug(self.graph.edges)
-        self.dist = defaultdict(lambda: INF)
+        self.dist = infinidict
         self.dist[(self.start, 0)] = 0
         goal = (self.end, 0)
         q = PriorityQueue()

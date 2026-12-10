@@ -8,7 +8,7 @@ import logging  # noqa: F401
 from collections import defaultdict
 from functools import cache
 
-from adventofcode.util import timing, PriorityQueue, INF
+from adventofcode.util import timing, PriorityQueue, infinidict
 
 
 COSTS = {'A': 1, 'B': 10, 'C': 100, 'D': 1000}
@@ -281,7 +281,7 @@ class Grid:
             node.append(tuple(col))
         node = tuple(node)
 
-        cost = defaultdict(lambda: INF)
+        cost = infinidict()
         cost[node] = 0
         q = PriorityQueue()
         q.push(node, 0)

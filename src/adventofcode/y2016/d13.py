@@ -1,7 +1,6 @@
-from collections import defaultdict
 from functools import cache
 
-from adventofcode.util import PriorityQueue
+from adventofcode.util import infinidict, PriorityQueue
 
 
 try:
@@ -11,7 +10,6 @@ except ImportError:
     pass
 
 
-INF = float('inf')
 PIXELS = {
         'path': 'assets/green_pixel_4.png',
         'explored': 'assets/orange_pixel_4.png',
@@ -74,7 +72,7 @@ def find_fewest_moves(
     trace = {}
     q = PriorityQueue()
     q.push(start, get_min_distance(start, goal))
-    dist = defaultdict(lambda: INF)
+    dist = infinidict()
     dist[start] = 0
     explored = set()
     frames = []

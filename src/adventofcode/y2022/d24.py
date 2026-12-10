@@ -5,11 +5,10 @@ Day 24: Blizzard Basin
 https://adventofcode.com/2022/day/24
 """
 import logging  # noqa: F401
-from collections import defaultdict
 from functools import cache
 
 from adventofcode.util import (
-        get_manhattan_distance, timing, INF, PriorityQueue)
+        get_manhattan_distance, infinidict, timing, PriorityQueue)
 
 
 FACING = ('>', 'v', '<', '^')
@@ -89,7 +88,7 @@ class Grid:
         q = PriorityQueue()
         node = start, starttime
         q.push(node, get_distance(start, end))
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[node] = 0
 
         while q:

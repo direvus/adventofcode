@@ -6,13 +6,12 @@ https://adventofcode.com/2016/day/22
 """
 import logging  # noqa: F401
 import re
-from collections import defaultdict, namedtuple
+from collections import namedtuple
 from itertools import permutations
 
-from adventofcode.util import timing, PriorityQueue
+from adventofcode.util import infinidict, timing, PriorityQueue
 
 
-INF = float('inf')
 PATTERN = re.compile(r'node-x(\d+)-y(\d+)')
 Node = namedtuple('node', ['x', 'y', 'size', 'used', 'avail', 'usep'])
 
@@ -116,7 +115,7 @@ def get_min_distance(a: tuple[int], b: tuple[int]) -> int:
 def find_path_cost(grid: Grid, start, goal) -> int:
     q = PriorityQueue()
     q.push(start, get_min_distance(start, goal))
-    dist = defaultdict(lambda: INF)
+    dist = infinidict()
     dist[start] = 0
 
     while q:

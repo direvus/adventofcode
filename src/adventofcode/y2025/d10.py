@@ -5,11 +5,11 @@ Day 10: Factory
 https://adventofcode.com/2025/day/10
 """
 import logging  # noqa: F401
-from collections import defaultdict
 from itertools import product
 
 from adventofcode import matrix
-from adventofcode.util import timing, is_integer, INF, PriorityQueue
+from adventofcode.util import (
+        timing, is_integer, infinidict, INF, PriorityQueue)
 
 
 def toggle(lights, button):
@@ -34,7 +34,7 @@ class Machine:
 
         q = PriorityQueue()
         q.push(start, 0)
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[start] = 0
         explored = set()
 

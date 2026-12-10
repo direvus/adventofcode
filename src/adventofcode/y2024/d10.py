@@ -5,10 +5,10 @@ Day 10: Hoof It
 https://adventofcode.com/2024/day/10
 """
 import logging  # noqa: F401
-from collections import defaultdict, deque
+from collections import deque
 
 from adventofcode import grid
-from adventofcode.util import timing, INF, PriorityQueue
+from adventofcode.util import timing, infinidict, PriorityQueue
 
 
 class Grid(grid.Grid):
@@ -36,7 +36,7 @@ class Grid(grid.Grid):
         # AStar
         q = PriorityQueue()
         q.push(start, grid.get_distance(start, goal))
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[start] = 0
 
         while q:

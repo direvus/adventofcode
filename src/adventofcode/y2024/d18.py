@@ -5,11 +5,10 @@ Day 18: RAM Run
 https://adventofcode.com/2024/day/18
 """
 import logging  # noqa: F401
-from collections import defaultdict
 from functools import cache
 
 from adventofcode import grid
-from adventofcode.util import timing, INF, PriorityQueue
+from adventofcode.util import timing, infinidict, PriorityQueue
 
 
 class Grid(grid.SparseGrid):
@@ -29,7 +28,7 @@ class Grid(grid.SparseGrid):
         start = (0, 0)
         end = (self.width - 1, self.height - 1)
         q.push(start, grid.get_distance(start, end))
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[start] = 0
         trace = {}
 

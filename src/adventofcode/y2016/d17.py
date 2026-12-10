@@ -1,11 +1,9 @@
 import logging
-from collections import defaultdict
 from _md5 import md5
 
-from adventofcode.util import PriorityQueue
+from adventofcode.util import infinidict, PriorityQueue
 
 
-INF = float('inf')
 VECTORS = {
         'D': (1, 0),
         'R': (0, 1),
@@ -61,7 +59,7 @@ def find_shortest_path(start: tuple, goal: tuple, code: str) -> str | None:
     """
     q = PriorityQueue()
     q.push((start, ''), get_min_distance(start, goal))
-    dist = defaultdict(lambda: INF)
+    dist = infinidict()
     dist[(start, '')] = 0
 
     while q:

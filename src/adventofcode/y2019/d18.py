@@ -9,7 +9,7 @@ import string
 from collections import defaultdict
 
 from adventofcode.util import (
-        INF, PriorityQueue, get_manhattan_distance, timing)
+        infinidict, INF, PriorityQueue, get_manhattan_distance, timing)
 
 
 DIRECTIONS = '^>v<'
@@ -124,7 +124,7 @@ class Grid:
         q.push((frozenset(), self.start), 0)
         target = len(self.keys)
         keynodes = {v: k for k, v in self.keys.items()}
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         best = INF
         while q:
             cost, node = q.pop()
@@ -224,7 +224,7 @@ class MultiGrid(Grid):
         q = PriorityQueue()
         q.push(start, 0)
         keynodes = {v for k, v in self.keys.items() if k not in keys}
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[start] = 0
         while q:
             priority, node = q.pop()
@@ -256,7 +256,7 @@ class MultiGrid(Grid):
         start = (frozenset(), frozenset(self.starts))
         q.push(start, 0)
         count = len(self.keys)
-        dist = defaultdict(lambda: INF)
+        dist = infinidict()
         dist[start] = 0
         best = INF
         while q:
