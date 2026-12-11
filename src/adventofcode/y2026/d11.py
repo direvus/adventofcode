@@ -5,15 +5,16 @@ Day 11: Sprawling Warehouse
 https://adventofcode.com/2026/day/11
 """
 import logging  # noqa: F401
+from collections import deque
 
 from adventofcode.util import timing
 from adventofcode import assembly
 
 
-OPCODES = {
-        '+': 'acc+',
-        '-': 'acc-',
-        }
+def has_condition(value, condition=None, compare=None):
+    return (condition is None or
+            condition == '<' and value < compare or
+            condition == '>' and value > compare)
 
 
 class Computer(assembly.Computer):
@@ -22,16 +23,13 @@ class Computer(assembly.Computer):
     def __init__(self, registers=None, instructions=None):
         if instructions is None:
             instructions = {
-                    'acc+': self.do_acc_add,
-                    'acc-': self.do_acc_sub,
+                    '+': self.do_acc_add,
+                    '-': self.do_acc_sub,
                     }
         super().__init__(registers, instructions)
 
     def has_condition(self, condition=None, compare=None):
-        acc = self.registers['acc']
-        return (condition is None or
-                condition == '<' and acc < compare or
-                condition == '>' and acc > compare)
+        return has_condition(self.registers['acc'], condition, compare)
 
     def do_acc_add(self, value, condition=None, compare=None):
         acc = self.registers['acc']
@@ -46,12 +44,58 @@ class Computer(assembly.Computer):
             self.registers['acc'] = acc
 
 
+def get_inputs(target, opcode, value, condition=None, compare=None):
+    """Return all input that could yield `target` from one operation."""
+    inputs = set()
+    if opcode == '+':
+        register = target - value
+    elif opcode == '-':
+        register = value - target
+
+    if condition is None:
+        inputs.add(register)
+    else:
+        if has_condition(register, condition, compare):
+            inputs.add(register)
+
+        if not has_condition(target, condition, compare):
+            inputs.add(target)
+
+    return inputs
+
+
+def get_all_inputs(program, target):
+    """Return all the possible inputs that could produce `target`."""
+    result = set()
+    program = tuple(reversed(program))
+    size = len(program)
+    queue = deque()
+    queue.append((0, target))
+    explored = set()
+    while queue:
+        node = queue.popleft()
+        inst, out = node
+        opcode, operands = program[inst]
+        inputs = get_inputs(out, opcode, *operands)
+        explored.add(node)
+        inst += 1
+        if inst < size:
+            for value in inputs:
+                new = (inst, value)
+                if new in explored:
+                    continue
+                queue.append(new)
+        else:
+            result |= inputs
+
+    return result
+
+
 def parse(stream) -> str:
     result = []
     for line in stream:
         words = line.strip().split()
         operator = words[3]
-        opcode = OPCODES[operator]
         operands = []
         if operator == '+':
             operands.append(int(words[4]))
@@ -64,7 +108,7 @@ def parse(stream) -> str:
             condition = words[7]
             compare = int(words[8])
             operands.extend((condition, compare))
-        result.append((opcode, operands))
+        result.append((operator, operands))
     return result
 
 
@@ -77,6 +121,7 @@ def run(stream, test: bool = False):
         result1 = computer.registers['acc']
 
     with timing("Part 2"):
-        result2 = 0
+        inputs = get_all_inputs(program, 2026)
+        result2 = len(inputs)
 
     return (result1, result2)
