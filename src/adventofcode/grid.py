@@ -79,11 +79,14 @@ class Grid:
     def parse_cell(self, position: tuple, value: str | int):
         return value
 
-    def parse(self, stream):
+    def parse(self, stream, stop_on_blank=False):
         y = 0
         for line in stream:
+            line = line.strip()
+            if stop_on_blank and not line:
+                break
             row = []
-            for x, ch in enumerate(line.strip()):
+            for x, ch in enumerate(line):
                 value = self.parse_cell((x, y), ch)
                 row.append(value)
             y += 1
@@ -124,10 +127,13 @@ class SparseGrid(Grid):
         if value == '#':
             self.cells.add(position)
 
-    def parse(self, stream):
+    def parse(self, stream, stop_on_blank=False):
         y = 0
         for line in stream:
-            for x, ch in enumerate(line.strip()):
+            line = line.strip()
+            if stop_on_blank and not line:
+                break
+            for x, ch in enumerate(line):
                 self.parse_cell((x, y), ch)
             y += 1
         self.width = x + 1
