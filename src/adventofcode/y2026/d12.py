@@ -66,7 +66,7 @@ class MundaneRoom(SparseGrid):
         return self.get_adjacent(position) - self.cells
 
     def get_cost(self, from_exit: str, to_exit: str):
-        key = (from_exit, to_exit)
+        key = tuple(sorted((from_exit, to_exit)))
         if key in self.costs:
             return self.costs[key]
 
@@ -125,8 +125,6 @@ def parse(stream) -> str:
 def run(stream, test: bool = False):
     with timing("Part 1"):
         rooms = parse(stream)
-
-        logging.debug(rooms['T'][1].get_cost('W', 'E'))
         result1 = 0
 
     with timing("Part 2"):
