@@ -102,10 +102,11 @@ class Board(Grid):
         return unknown | known
 
     def set_trace(self, position, value):
+        old = self.cells[position[1]][position[0]]
         self.cells[position[1]][position[0]] = value
-        if value == '.':
+        if value == '.' and old != '.':
             self.unknown_count += 1
-        else:
+        elif value != '.' and old == '.':
             # Assumes we won't use set_trace with '#'
             self.unknown_count -= 1
         return value
@@ -187,7 +188,7 @@ class Board(Grid):
         return result
 
     def find_all_traces(self):
-        """Populate all trace types that can be found.
+        """Populate all trace types that can be decided immediately.
 
         Continue iterating over the board and identifying unknown traces until
         a pass completes with no new traces identified.
@@ -256,7 +257,10 @@ class Board(Grid):
         while q:
             p = q.pop()
             for n in self.get_adjacent(p):
-                if self.get_value(n) != '.':
+                trace = self.get_value(n)
+                if trace != '.':
+                    if trace != '#' and self.has_loop(n, trace):
+                        return modified, False
                     continue
                 options = self.get_trace_options(n)
                 num_options = len(options)
@@ -278,7 +282,7 @@ class Board(Grid):
             # We are back at the start
             return self.is_complete(start)
         options = self.get_trace_options(position)
-        x, y = position
+
         for option in options:
             self.set_trace(position, option)
             modified, valid = self.find_adjacent_traces(position)
@@ -295,8 +299,85 @@ class Board(Grid):
         self.set_trace(position, '.')
         return False
 
+    def solve_region(self, position):
+        """Try to solve a region.
+
+        Work by eliminating choices that would lead to a small disconnected
+        loop, and if that leaves only one viable option, lock it in. If the
+        region cannot be solved by this method, leave it as-is.
+        """
+        options = self.get_trace_options(position)
+        successful = []
+        if len(options) == 1:
+            successful = list(options)
+        else:
+            for option in options:
+                self.set_trace(position, option)
+                modified, valid = self.find_adjacent_traces(position)
+
+                if valid and self.has_loop(position, option):
+                    valid = False
+
+                if valid:
+                    successful.append(option)
+
+                # Revert the modified cells back to unknown for now
+                for m in modified:
+                    self.set_trace(m, '.')
+
+        if len(successful) == 1:
+            self.set_trace(position, successful[0])
+            return True
+        else:
+            self.set_trace(position, '.')
+            return False
+
+    def find_unknown_regions(self):
+        """Locate contiguous regions of unknown cells.
+
+        Return the regions as a list of sets of positions.
+        """
+        result = []
+        cells = set()
+        for p in self.iter_cells():
+            trace = self.get_value(p)
+            if trace == '.':
+                cells.add(p)
+
+        while cells:
+            cell = cells.pop()
+            queue = {cell}
+            group = {cell}
+            while queue:
+                cell = queue.pop()
+                for p in self.get_adjacent(cell):
+                    if p in cells:
+                        group.add(p)
+                        queue.add(p)
+                        cells.remove(p)
+
+            result.append(group)
+        return result
+
+    def solve_unknown_regions(self):
+        regions = self.find_unknown_regions()
+        regions.sort(key=lambda x: len(x))
+
+        for region in regions:
+            while region:
+                cell = region.pop()
+                if self.get_value(cell) == '.':
+                    self.solve_region(cell)
+        self.find_all_traces()
+
+    def solve_unknown_regions_progressive(self):
+        min_limit = 20
+        max_limit = self.trace_count - 1
+        for limit in range(min_limit, max_limit, 20):
+            self.loop_detection_limit = limit
+            self.solve_unknown_regions()
+
     def find_full_path(self):
-        self.loop_detection_limit = self.trace_count // 4
         start = self.get_first_trace()
         move = None
         if not self.find_path(start, start, move):
@@ -326,6 +407,20 @@ class Board(Grid):
             lines.append(''.join([DRAWING[c] for c in self.cells[y]]))
         return '\n'.join(lines)
 
+    def get_region_string(self, cell, radius):
+        lines = []
+        x, y = cell
+        miny = max(0, y - radius)
+        maxy = min(self.height - 1, y + radius)
+        minx = max(0, x - radius)
+        maxx = min(self.width - 1, x + radius)
+        for y in range(miny, maxy + 1):
+            row = self.cells[y][minx:maxx + 1]
+            indent = ' -> ' if y == cell[1] else '    '
+            lines.append(indent + ''.join([DRAWING[c] for c in row]))
+        lines.append(' ' * (4 + x - minx) + '^')
+        return '\n'.join(lines)
+
 
 def parse(stream) -> str:
     return Board().parse(stream)
@@ -338,6 +433,7 @@ def run(stream, test: bool = False):
         result1 = board.get_total_print_time()
 
     with timing("Part 2"):
+        board.solve_unknown_regions_progressive()
         board.find_full_path()
         result2 = board.get_total_print_time()
 
