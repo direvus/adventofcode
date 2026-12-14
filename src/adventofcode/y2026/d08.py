@@ -5,6 +5,7 @@ Day 8: Word Pass
 https://adventofcode.com/2026/day/8
 """
 import logging  # noqa: F401
+import math
 
 from adventofcode.util import timing
 
@@ -21,24 +22,42 @@ def do_step(seq, step):
     return seq
 
 
+def get_step(seed_length, target_length):
+    return int(round(math.sqrt((target_length - seed_length) * 2)))
+
+
+def get_previous_position(seed_length: int, position: int) -> int:
+    step = get_step(seed_length, position)
+    length = int((step ** 2 + step) / 2 + seed_length)
+    dist = length - position
+    return step + dist
+
+
+def get_seed_position(seed_length: int, position: int) -> int:
+    p = position
+    while p > seed_length:
+        p = get_previous_position(seed_length, p)
+    return p
+
+
+def get_seed_positions(seed_length: str, positions: list[int]) -> tuple[int]:
+    return tuple(get_seed_position(seed_length, p) for p in positions)
+
+
 def find_password(seed, start, length):
-    seq = list(seed)
-    end = start + length
-    step = 1
-    while len(seq) < end:
-        do_step(seq, step)
-        step += 1
-    i = start - 1
-    return ''.join(seq[i:i + length])
+    positions = tuple(range(start, start + length))
+    seed_positions = get_seed_positions(len(seed), positions)
+    chars = tuple(seed[i - 1] for i in seed_positions)
+    return ''.join(chars)
 
 
 def run(stream, test: bool = False):
     with timing("Part 1"):
         seed, start, length = parse(stream)
         result1 = find_password(seed, start, length)
-        assert len(result1) == length
 
     with timing("Part 2"):
-        result2 = 0
+        start2 = 100000000000000 + start
+        result2 = find_password(seed, start2, length)
 
     return (result1, result2)
