@@ -27,6 +27,9 @@ class List:
     def __len__(self):
         return self.length
 
+    def __bool__(self):
+        return self.length > 0
+
     def __str__(self):
         return ','.join(x for x in self)
 

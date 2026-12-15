@@ -5,16 +5,24 @@ Day 11: Sprawling Warehouse
 https://adventofcode.com/2026/day/11
 """
 import logging  # noqa: F401
-from collections import deque
+from operator import lt, gt
 
 from adventofcode.util import timing
+from adventofcode.spans import LinkedSpanSet
 from adventofcode import assembly
 
 
+COMPARISONS = {
+        '<': lt,
+        '>': gt,
+        }
+
+
 def has_condition(value, condition=None, compare=None):
-    return (condition is None or
-            condition == '<' and value < compare or
-            condition == '>' and value > compare)
+    if condition is None:
+        return True
+    fn = COMPARISONS[condition]
+    return fn(value, compare)
 
 
 class Computer(assembly.Computer):
@@ -44,51 +52,51 @@ class Computer(assembly.Computer):
             self.registers['acc'] = acc
 
 
-def get_inputs(target, opcode, value, condition=None, compare=None):
-    """Return all input that could yield `target` from one operation."""
-    inputs = set()
+def filter_condition_spans(spanset, condition, compare, negate=False):
+    if condition == '<':
+        if negate:
+            spanset.clamp_low(compare)
+        else:
+            spanset.clamp_high(compare - 1)
+    elif condition == '>':
+        if negate:
+            spanset.clamp_high(compare)
+        else:
+            spanset.clamp_low(compare + 1)
+
+
+def get_input_spans(targets, opcode, value, condition=None, compare=None):
+    """Return all spans that could yield `targets` from one operation."""
+    triggered = LinkedSpanSet()
     if opcode == '+':
-        register = target - value
+        for span in targets.spans:
+            triggered.add_span((x - value for x in span))
     elif opcode == '-':
-        register = value - target
+        for span in targets.spans:
+            triggered.add_span((value - x for x in span))
 
     if condition is None:
-        inputs.add(register)
-    else:
-        if has_condition(register, condition, compare):
-            inputs.add(register)
+        return triggered
 
-        if not has_condition(target, condition, compare):
-            inputs.add(target)
+    filter_condition_spans(triggered, condition, compare)
+    filter_condition_spans(targets, condition, compare, negate=True)
+    targets.add_spanset(triggered)
 
-    return inputs
+    return targets
 
 
-def get_all_inputs(program, target):
-    """Return all the possible inputs that could produce `target`."""
-    result = set()
+def count_all_inputs(program, target):
+    """Return how many possible inputs could produce `target`."""
+    results = LinkedSpanSet([(target, target)])
     program = tuple(reversed(program))
     size = len(program)
-    queue = deque()
-    queue.append((0, target))
-    explored = set()
-    while queue:
-        node = queue.popleft()
-        inst, out = node
-        opcode, operands = program[inst]
-        inputs = get_inputs(out, opcode, *operands)
-        explored.add(node)
-        inst += 1
-        if inst < size:
-            for value in inputs:
-                new = (inst, value)
-                if new in explored:
-                    continue
-                queue.append(new)
-        else:
-            result |= inputs
 
-    return result
+    for i in range(size):
+        logging.debug(f"{i + 1}/{size}")
+        opcode, operands = program[i]
+        new = get_input_spans(results, opcode, *operands)
+        results = new
+    return results.total
 
 
 def parse(stream) -> str:
@@ -121,7 +129,6 @@ def run(stream, test: bool = False):
         result1 = computer.registers['acc']
 
     with timing("Part 2"):
-        inputs = get_all_inputs(program, 2026)
-        result2 = len(inputs)
+        result2 = count_all_inputs(program, 2026)
 
     return (result1, result2)
