@@ -278,9 +278,9 @@ def run_interactive(
     if day is None:
         today = datetime.date.today()
         if today.month == 12:
-            day = min(today.day, 25)
+            day = min(today.day, 12)
         else:
-            day = 25
+            day = 12
 
     create_dirs(year, day)
     print_config_table(console, year, day, verbose, draw)
