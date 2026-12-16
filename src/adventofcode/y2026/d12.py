@@ -25,6 +25,14 @@ OPPOSITES = {
         'S': 'N',
         'W': 'E',
         }
+PAIRS = {
+        ('E', 'N'),
+        ('E', 'S'),
+        ('E', 'W'),
+        ('N', 'S'),
+        ('N', 'W'),
+        ('S', 'W'),
+        }
 
 
 class NoPath(Exception):
@@ -32,16 +40,41 @@ class NoPath(Exception):
 
 
 class RecursiveRoom(Grid):
+    name = ''
+
+    def __init__(self, name):
+        super().__init__()
+        self.name = name
+
     def __str__(self):
         lines = []
         for y in range(self.height):
             lines.append(''.join(self.cells[y]))
         return '\n'.join(lines)
 
+    def get_path_string(self, path):
+        path_cells = {x[0] for x in path}
+        lines = []
+        for y in range(self.height):
+            row = []
+            for x in range(self.width):
+                label = self.cells[y][x]
+                if (x, y) in path_cells:
+                    label = "[red]O[/]"
+                row.append(label)
+            lines.append(''.join(row))
+        return '\n'.join(lines)
+
 
 class MundaneRoom(SparseGrid):
+    name = ''
     exits = None
     costs = None
+    connections = None
+
+    def __init__(self, name):
+        super().__init__()
+        self.name = name
 
     def parse(self, stream, **kwargs):
         super().parse(stream, **kwargs)
@@ -55,6 +88,11 @@ class MundaneRoom(SparseGrid):
                 'W': (0, mid)}
 
         self.costs = {}
+        self.costs.update(self.get_all_costs())
+        self.connections = set()
+        for key, cost in self.costs.items():
+            if cost is not None:
+                self.connections |= set(key)
         return self
 
     def __str__(self):
@@ -104,6 +142,14 @@ class MundaneRoom(SparseGrid):
         self.costs[key] = None
         return None
 
+    def get_all_costs(self):
+        result = {}
+        for pair in PAIRS:
+            cost = self.get_cost(*pair)
+            if cost is not None:
+                result[pair] = cost
+        return result
+
     def get_exit_costs(self, from_exit: str):
         result = {}
         for d in VECTORS.keys():
@@ -118,6 +164,8 @@ class MundaneRoom(SparseGrid):
 class RoomSet:
     def __init__(self):
         self.rooms = {}
+        self.costs = {}
+        self.size = None
 
     def parse(self, stream):
         titles = re.compile(r'^Room "(\w)":')
@@ -133,17 +181,27 @@ class RoomSet:
             # Discard one blank line
             stream.readline()
 
-            recursive = RecursiveRoom().parse(stream, stop_on_blank=True)
-            mundane = MundaneRoom().parse(stream, stop_on_blank=True)
+            recursive = RecursiveRoom(name).parse(stream, stop_on_blank=True)
+            mundane = MundaneRoom(name).parse(stream, stop_on_blank=True)
 
             # Discard one extra blank line
             stream.readline()
 
             self.rooms[name] = (recursive, mundane)
+            if self.size is None:
+                # Assuming that all rooms are squares of the same size
+                self.size = recursive.width
         return self
 
-    def get_cost(self, start):
-        recursive, mundane = self.rooms['T']
+    def get_room_name(self, coords):
+        name = 'T'
+        for pos in coords:
+            name = self.rooms[name][0].get_value(pos)
+        return name
+
+    def get_room_path(self, start, name):
+        """Get the shortest path to the eastern edge of a recursive room."""
+        recursive, mundane = self.rooms[name]
         size = recursive.width
         trace = {}
         q = PriorityQueue()
@@ -160,12 +218,16 @@ class RoomSet:
             x, y = p
             room_name = recursive.get_value(p)
             room = self.rooms[room_name][1]
-            logging.debug(
-                    f"In room `{room_name}` at {p} {entrance}")
             if x == end:
                 steps = room.get_cost(entrance, 'E')
                 if steps is not None:
-                    return dist[node] + steps
+                    result = [(p, dist[node] + steps)]
+                    path = trace[node]
+                    while path:
+                        p, _ = path
+                        result.append((p, dist[path]))
+                        path = trace.get(path, None)
+                    return list(reversed(result))
 
             for d, v in VECTORS.items():
                 if d == entrance:
@@ -175,16 +237,21 @@ class RoomSet:
                 if not recursive.in_bound(target):
                     continue
 
-                logging.debug(f"Consider moving {d} -> {target} ...")
                 new = (target, OPPOSITES[d])
                 steps = room.get_cost(entrance, d)
                 if steps is None:
                     # No possible path
-                    logging.debug("No path")
+                    continue
+
+                target_room = recursive.get_value(target)
+                target_entrance = OPPOSITES[d]
+                target_connections = self.rooms[target_room][1].connections
+                if target_entrance not in target_connections:
+                    # This path would dead-end in the target room so don't
+                    # bother checking it.
                     continue
 
                 score = dist[node] + steps + 1
-                logging.debug(f"{steps} steps for a total score of {score}")
                 if score < dist[new]:
                     dist[new] = score
                     trace[new] = node
@@ -194,6 +261,36 @@ class RoomSet:
             explored.add(node)
         return None
 
+    def get_room_cost(self, start, name) -> int:
+        """Get the minimum steps to the eastern edge of a recursive room."""
+        path = self.get_room_path(start, name)
+        position, steps = path[-1]
+        return steps
+
+    def get_path_cost(self, name, depth, start, end) -> int:
+        key = (name, depth, frozenset({start, end}))
+        if key in self.costs:
+            return self.costs[key]
+
+    def expand_room(self, name: str) -> RecursiveRoom:
+        source = self.rooms[name][0]
+        result = RecursiveRoom(name)
+        size = source.width
+        result.height = source.height * size
+        result.width = source.width * size
+        row = [None for _ in range(result.width)]
+        result.cells = [list(row) for _ in range(result.height)]
+
+        for y in range(source.height):
+            for x in range(source.width):
+                r = source.get_value((x, y))
+                room = self.rooms[r][0]
+                for iy in range(room.height):
+                    for ix in range(room.width):
+                        value = room.get_value((ix, iy))
+                        result.cells[y * size + iy][x * size + ix] = value
+        return result
+
 
 def parse(stream) -> RoomSet:
     return RoomSet().parse(stream)
@@ -202,9 +299,6 @@ def parse(stream) -> RoomSet:
 def run(stream, test: bool = False):
     with timing("Part 1"):
         rooms = parse(stream)
-        start = (0, 2)
-        cost = rooms.get_cost(start)
-        logging.debug(f"Cost from {start} = {cost}")
         result1 = 0
 
     with timing("Part 2"):
