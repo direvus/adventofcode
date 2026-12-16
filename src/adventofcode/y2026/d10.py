@@ -10,7 +10,7 @@ from operator import add, mul
 
 from adventofcode.grid import SparseGrid
 from adventofcode.util import (
-        INF, get_manhattan_distance, infinidict, move, timing, PriorityQueue)
+        INF, get_manhattan_distance, infinidict, timing, PriorityQueue)
 
 
 LEFT = (-1, 0)
