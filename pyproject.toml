@@ -29,6 +29,7 @@ test = [
     "rich",
     "pillow",
     "numba",
+    "pytest>=9.2.0",
 ]
 
 [dependency-groups]
