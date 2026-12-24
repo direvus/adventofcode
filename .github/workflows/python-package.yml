@@ -28,7 +28,7 @@ jobs:
         enable-cache: true
         python-version: ${{ matrix.python-version }}
     - name: Install dependencies
-      run: uv sync --locked --optional test
+      run: uv sync --locked --extra test
     - name: Lint with flake8
       run: |
         # stop the build if there are Python syntax errors or undefined names
