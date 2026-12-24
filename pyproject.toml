@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools >=  77.0.3"]
-build-backend = "setuptools.build_meta"
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
 
 [project]
 name = "adventofcode"
@@ -30,3 +30,6 @@ test = [
     "pillow",
     "numba",
 ]
+
+[dependency-groups]
+dev = []
