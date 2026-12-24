@@ -20,14 +20,15 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v7
+    - name: Set up uv with Python ${{ matrix.python-version }}
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
       with:
+        version: latest-known
+        require-checksums: true
+        enable-cache: true
         python-version: ${{ matrix.python-version }}
     - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install . ".[test]"
+      run: uv sync --locked --optional test
     - name: Lint with flake8
       run: |
         # stop the build if there are Python syntax errors or undefined names
