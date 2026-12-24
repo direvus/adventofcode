@@ -11,7 +11,7 @@ If you don't want those puzzles spoiled for you, don't look at the code!
 
 ## Dependencies
 
-It runs on Python 3.10 - 3.13.
+It runs on Python 3.10 - 3.13 and uses `uv` for package management.
 
 The puzzle-solving code is almost all purely Python Standard Library stuff. The only
 required external dependencies are `numpy`/`scipy`.
@@ -29,13 +29,27 @@ There are also some optional dependencies to enable extra features:
 - `pillow`, for rendering visualisations
 - `numba`, to speed up some of the number-crunchy solutions
 
-## Installation
+## Quick start
 
-1. Clone the repo
-2. Change into the top-level repo directory
-3. Execute `python3 -m venv .venv` to create a Python virtual environment
-4. Execute `source .venv/bin/activate` to activate the virtual environment
-5. Execute `pip install -e .` to install all required dependencies, or `pip
+```bash
+git clone https://github.com/direvus/adventofcode.git
+cd adventofcode
+```
+
+Then install the project using either `uv` or `pip`:
+
+### Using uv
+
+Execute `uv sync` to install the minimum required dependencies, or `uv sync
+--all-extras` to install all optional dependencies as well.
+
+Then use `uv run` to run the advent.py tool or run tests.
+
+### Using pip
+
+1. Execute `python3 -m venv .venv` to create a Python virtual environment
+2. Execute `source .venv/bin/activate` to activate the virtual environment
+3. Execute `pip install -e .` to install all required dependencies, or `pip
    install -e . ".[all]"` to include all optional dependencies as well.
 
 ## Usage
@@ -44,8 +58,8 @@ To simply run the solution for a puzzle, execute `advent.py` at the top-level
 of the repository, with the `-n/--non-interactive` option and the year and day
 number as positional arguments, for example:
 
-```
-./advent.py -n 2023 9
+```bash
+uv run ./advent.py -n 2023 9
 ```
 
 You can give the `-t/--test` option to run the test case from the puzzle
@@ -53,7 +67,8 @@ explanation instead of the actual puzzle, `-v/--verbose` to enable debug
 logging, or `-d/--draw` to output a visualisation (if the puzzle code supports
 that).
 
-You can also run `./advent.py` in an interactive mode which looks like this:
+You can also omit the `-n` argument to run `./advent.py` in an interactive mode
+which looks like this:
 
 ![Interactive mode screenshot](doc/advent-interactive.png)
 
@@ -105,3 +120,11 @@ Using Breadth-first search (left) and A Star (right) to solve the maze.
 ### 2024 Day 15, "Warehouse Woes"
 
 ![2024 Day 15 Part 1](vis/y2024d15p1.gif) ![2024 Day 15 Part 2](vis/y2024d15p2.gif)
+
+## License
+
+MIT
+
+## AI Usage
+
+None -- what would be the point of using AI for a coding challenge?
